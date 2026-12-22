@@ -57,6 +57,17 @@ input[type=checkbox]{accent-color:var(--accent)}
 @media(max-width:1070px){.grid{display:block}aside button{padding:10px}main,footer{margin-left:33vw;margin-right:4vw}}
 @media(max-width:850px){aside{display:grid;grid-template-columns:repeat(4,1fr);padding:10px 3vw;gap:4px}strong{grid-column:1/4;font-size:22px}#mode{grid-column:4;grid-row:1;display:flex;order:0}aside button{justify-content:center;padding:10px 2px;font-size:13px}main,footer{margin:0 4vw}main{padding-top:18px}body:before,.dark body:before{display:none}.hero,.dark .hero{background:linear-gradient(90deg,transparent 19%,#242424 44%),var(--portrait) calc(16vw - 99px) center/auto 220px no-repeat #242424;border-radius:18px;padding:28px 12px 22px 35%;min-height:220px;color:#fff6ef;margin:0 0 16px}.hero h2{font-size:clamp(28px,5vw,38px);letter-spacing:-1px}.hero b,.hero #clock{color:#efb598}.hero b{letter-spacing:1px;font-size:10px}.hero p,.hero button{color:#ddd0c8;font-size:12px;text-align:left}.hero button{line-height:1.6}header{margin-bottom:14px}header h1{font-size:18px}.outline,.primary{padding:10px 12px;font-size:13px}.flex{flex-wrap:wrap}.week small{font-size:11px}}
 @media(max-width:480px){header h1{display:none}header>div{display:flex;width:100%;justify-content:space-between}aside button{font-size:12px}.hero em{display:none}#weather{display:block}.review .flex{flex-wrap:nowrap}}
+.gradebar{padding:14px 15px;margin:14px 0;background:var(--hover);border:1px solid var(--line);border-radius:15px;flex-wrap:wrap}
+.gradebar b{display:block;margin-top:4px;color:var(--accent);font-size:21px;font-variant-numeric:tabular-nums}
+.gradeRow{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr 25px;gap:6px;align-items:center}
+.gradeRow input:not([type=checkbox]){min-width:0;padding:10px 5px;appearance:textfield}
+.gradeRow input::-webkit-inner-spin-button{appearance:none}
+.gradeRow button{padding:5px;font-size:19px}
+.gradeHead,#hint,#found{color:var(--sub);font-size:13px}
+#hint,#found{margin:10px 0 16px}
+#calc summary{cursor:pointer;color:var(--accent)}
+#calc small{line-height:1.5}
+@media(max-width:540px){dialog:has(#calc){padding:15px}.gradeRow{gap:3px;grid-template-columns:1.45fr 1fr 1fr 1fr 20px}.gradeHead{font-size:11px}.gradebar{padding:10px}.gradebar b{font-size:17px}.gradebar button{width:100%}}
 </style>
 <script>
 function theme(dark){
@@ -89,7 +100,7 @@ $('#page').innerHTML=`<header><h1>${tab}</h1><div><button class=outline onclick=
 (tab==='Overview'?`<div class=hero><b>${fmt(today(),{weekday:'long',month:'long',day:'numeric'})}</b><h2>Good ${new Date().getHours()<12?'morning':new Date().getHours()<18?'afternoon':'evening'}!</h2><p>You have ${list.filter(e=>e.d===today()&&e.kind==='Class').length} classes and ${tasks.filter(e=>e.d===today()).length} tasks due today.</p><button onclick="forecast()"><span id=clock></span> <em> / </em> <span id=weather>${weather}</span></button></div><div class=grid>${schedule}<section><div class=flex><h2>Deadlines</h2><button class=link onclick="go('Reminders')">View all →</button></div>${rows(tasks.slice(0,5),true)}</section></div>`:
 tab==='Schedule'?`<label>Jump to date<input type=date value="${day}" onchange="if(this.value){day=this.value;render()}"></label>${schedule}<section><h2>From ${fmt(day,{month:'short',day:'numeric'})} onward</h2>${rows(list.filter(e=>e.d>=day),true)}</section>`:
 tab==='Reminders'?`<p class=muted>Browser alerts run while Daybook is open. For iPhone reminders, export your calendar and open the .ics attachment in Apple Mail. Verify alerts in Calendar. This is a one-time import excluding samples and completed events.</p><button class=outline onclick="alerts()">Enable browser alerts</button> <button class=primary onclick="calendar()">Export to Apple Calendar (.ics)</button><p style="height:18px"></p><section><h2>Overdue</h2>${rows(tasks.filter(past),true)}<h2>Upcoming</h2>${rows(tasks.filter(e=>!past(e)),true)}<h2>Completed</h2>${rows(list.filter(e=>e.done),true)}</section>`:
-`<p class=muted><button onclick="go('Courses')">All courses</button> · <button onclick="importer()">Add course</button></p>${db.courses.filter(c=>filter===null||c.id==filter).map(c=>`<section><div class=flex><h2>${dot(c)} ${esc(c.name)}</h2><button onclick="importer('${c.id}')">Edit / import</button></div>${rows(list.filter(e=>String(e.c)==c.id),true)}</section>`).join('')}`)+
+`<p class=muted><button onclick="go('Courses')">All courses</button> · <button onclick="importer()">Add course</button></p>${db.courses.filter(c=>filter===null||c.id==filter).map(c=>`<section><div class=flex><h2>${dot(c)} ${esc(c.name)}</h2><button onclick="importer('${c.id}')">Edit / import</button></div>${gradeBar(c)}${rows(list.filter(e=>String(e.c)==c.id),true)}</section>`).join('')}`)+
 (db.courses.some(c=>c.demo)?'<small>Sample courses are shown. <button class=link onclick="clearDemo()">Remove sample data</button></small>':'')
 tick()}
 function clearDemo(){if(confirm('Remove sample courses and their events?')){db.events=db.events.filter(e=>!e.demo);db.courses=db.courses.filter(c=>!c.demo);filter=null;save()}}
@@ -124,17 +135,106 @@ pdf.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js
 let doc=await pdf.getDocument({data:await f.arrayBuffer()}).promise,out=''
 for(let i=1;i<=doc.numPages;i++){let page=await doc.getPage(i),content=await page.getTextContent();for(let a of content.items)out+=(a.str||'')+(a.hasEOL?'\n':' ');out+='\n'}
 return out}
+function weights(text){
+ const found=[]
+ for(let line of text.split(/[\n;|]|,\s*(?=[A-Za-z])/)){
+  const m=line.trim().replace(/^[•*–-]\s*/,'').match(/^(?:(.{1,65}?)\s*[:.…–—-]*\s*(\d{1,3}(?:\.\d+)?)\s*%|(\d{1,3}(?:\.\d+)?)\s*%\s*[:–—-]*\s*(.{1,65}))$/)
+  if(!m)continue
+  const name=(m[1]||m[4]).trim(),w=Number(m[2]||m[3])
+  if(!w||w>100||!/[a-z]{2}/i.test(name)||/%|\b(total|penalty|late|minimum|maximum|attendance policy|deducted|extra credit|passing)\b/i.test(name))continue
+  found.push({name,w,score:'',guess:''})
+ }
+ return found
+}
+function grades(rows){
+ let weight=0,graded=0,earned=0,expected=0,missing=0
+ for(const r of rows){
+  const w=Number(r.w)
+  weight+=w
+  if(r.score!==''){graded+=w;earned+=w*Number(r.score)}
+  if(r.guess===''&&r.score==='')missing+=w
+  else expected+=w*Number(r.guess===''?r.score:r.guess)
+ }
+ return {weight,missing,current:graded?earned/graded:null,final:Math.abs(weight-100)<1e-7&&!missing?expected/100:null}
+}
+const percent=n=>n===null?'—':Number(n.toFixed(2))+'%'
+function gradeBar(c){
+ const g=grades(c.grades||[])
+ return `<div class="gradebar flex"><div><small>Current</small><b>${percent(g.current)}</b></div><div><small>Projected</small><b>${percent(g.final)}</b></div><button class=outline onclick="calculator('${c.id}')">Grade calculator ↗</button></div>`
+}
+function calculator(id){
+ const c=db.courses.find(x=>x.id==id)
+ show('Grade calculator',`<form id=calc><p style="margin:10px 0">${esc(c.name)}</p>
+ <div class="gradebar flex" id=totals aria-live=polite></div>
+ <small>Enter percentages from 0 to 100. Current uses only graded categories. Forecast is your expected final average for that category and overrides its score in the projection. Leave it blank to keep the score.</small>
+ <details style="margin:15px 0"><summary>Read weights from a syllabus</summary>
+ <label>PDF or text file<input type=file id=gradefile accept=".pdf,.txt"></label>
+ <textarea id=grading aria-label="Grading breakdown" placeholder="Homework 30%&#10;Midterm 30%&#10;Final exam 40%"></textarea>
+ <button class=outline type=button id=extract>Find weights</button><p id=found></p></details>
+ <div class="gradeRow gradeHead"><span>Category</span><span>Weight</span><span>Score</span><span>Forecast</span></div>
+ <div id=gradeList></div><button type=button class=link id=addGrade>＋ Category</button>
+ <p id=hint role=status></p><button class=primary>Save grades</button></form>`)
+ const list=$('#gradeList')
+ function insert(r={}){
+  const field=(k,title)=>`<input aria-label="${title} percent" type=number min="${k==='w'?0.01:0}" max=100 step=any ${k==='w'?'required':''} placeholder="—" value="${r[k]??''}">`
+  list.insertAdjacentHTML('beforeend',`<div class=gradeRow><input required aria-label="Category" placeholder="Final exam" value="${esc(r.name||'')}">${field('w','Weight')}${field('score','Score')}${field('guess','Forecast')}<button type=button aria-label="Remove category">×</button></div>`)
+ }
+ function data(){return Array.from(list.children,row=>{
+  const [name,w,score,guess]=row.querySelectorAll('input')
+  return {name:name.value.trim(),w:w.value,score:score.value,guess:guess.value}
+ })}
+ function update(){
+  const g=grades(data())
+  $('#totals').innerHTML=[['Current',g.current],['Projected',g.final],['Weights',g.weight]].map(([k,v])=>`<div><small>${k}</small><b>${percent(v)}</b></div>`).join('')
+  $('#hint').textContent=Math.abs(g.weight-100)>1e-7?'Weights must total 100% for a projection. You can save partial entries.':g.missing?'Add scores or forecasts for the remaining '+percent(g.missing)+'.':'Projection includes all categories.'
+ }
+ ;(c.grades?.length?c.grades:[{}]).forEach(insert)
+ update()
+ list.oninput=update
+ list.onclick=e=>{if(e.target.tagName==='BUTTON'){e.target.parentElement.remove();update()}}
+ $('#addGrade').onclick=()=>{insert();list.lastElementChild.querySelector('input').focus();update()}
+ const note=$('#found'),area=$('#grading')
+ $('#gradefile').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return
+  note.textContent='Reading…'
+  try{area.value=await readFile(file);note.textContent=area.value.trim()?'Review the text, then choose Find weights.':'No text found. Paste the breakdown instead.'}
+  catch{note.textContent='Could not read the file. Paste the breakdown instead.'}
+ }
+ $('#extract').onclick=()=>{
+  const next=weights(area.value),old=data()
+  if(!next.length){note.textContent='No weights found. Try one category per line, like Labs 20%.';return}
+  if(old.some(r=>r.name||r.w||r.score||r.guess)&&!confirm('Replace these categories? Scores for matching names will carry over. Close without saving to cancel edits.'))return
+  list.replaceChildren()
+  for(const r of next){
+   const match=old.find(x=>x.name.toLowerCase()===r.name.toLowerCase())
+   insert(match?{...match,w:r.w}:r)
+  }
+  note.textContent='Review the categories below before saving.'
+  update()
+ }
+ $('#calc').onsubmit=e=>{
+  e.preventDefault()
+  const rows=data()
+  if(rows.some(r=>!r.name))return alert('Name each category.')
+  if(c.grades?.length&&!rows.length&&!confirm('Clear saved grades for this course?'))return
+  c.grades=rows;modal.close();save()
+ }
+}
+
 function importer(id){
 let c=db.courses.find(x=>x.id==id)
-show(c?'Update course':'Import syllabus',`<form><div class=flex><label>Course name<input id=nameField required value="${esc(c?.name||'')}" placeholder="e.g. Calculus II"></label><label>Default year<input id=yr required type=number min=1900 max=2200 value="${new Date().getFullYear()}"></label></div><label>Syllabus file (text PDF or TXT)<input id=file type=file accept=".pdf,.txt"></label><label>Or paste your syllabus<textarea placeholder="Jan 25 – Problem set 1 due 5 PM&#10;02/12 – Midterm"></textarea></label><small>One US date per line. Missing times default to 11:59 PM. Review before saving. Leave blank to save only the course.</small><p id=msg></p><button type=button class=outline id=scan>Review dates</button><div id=review></div><button class=primary>Save course</button>${c?'<button type=button class=danger id=del>Delete course</button>':''}</form>`)
+show(c?'Update course':'Import syllabus',`<form><div class=flex><label>Course name<input id=nameField required value="${esc(c?.name||'')}" placeholder="e.g. Calculus II"></label><label>Default year<input id=yr required type=number min=1900 max=2200 value="${new Date().getFullYear()}"></label></div><label>Syllabus file (text PDF or TXT)<input id=file type=file accept=".pdf,.txt"></label><label>Or paste your syllabus<textarea placeholder="Jan 25 – Problem set 1 due 5 PM&#10;02/12 – Midterm"></textarea></label><small>One US date per line. Missing times default to 11:59 PM. Review before saving. Leave blank to save only the course.</small><p id=msg></p><button type=button class=outline id=scan>Review dates & weights</button><div id=breakdown></div><div id=review></div><button class=primary>Save course</button>${c?'<button type=button class=danger id=del>Delete course</button>':''}</form>`)
 let area=$('textarea'),msg=$('#msg'),review=$('#review'),snapshot=''
 $('#file').onchange=async ev=>{let f=ev.target.files[0];if(!f)return;msg.textContent='Reading…';try{area.value=await readFile(f);msg.textContent=area.value.trim()?'':'No text found. Paste the syllabus instead.'}catch{msg.textContent='Could not read file. PDF loading needs internet. Try pasting text.'}}
 $('#scan').onclick=()=>{snapshot=area.value+$('#yr').value;let events=parse(area.value,$('#yr').value);msg.textContent=events.length+' dates found. Uncheck any to skip.'
+const found=weights(area.value)
+$('#breakdown').innerHTML=found.length?'<h2 style="margin-top:14px">Grading weights</h2><small>'+(c?.grades?.length?'Existing grades kept. To replace weights, use Grade calculator.':'Uncheck unrelated percentages. Edit weights in Grade calculator.')+'</small>'+(c?.grades?.length?'':found.map((r,i)=>'<label><input type=checkbox checked value="'+i+'"> '+esc(r.name)+' · '+r.w+'%</label>').join('')):'<small>No grading weights found. You can add them in Grade calculator.</small>'
 review.innerHTML=events.map(e=>`<div class=review><div class=flex><input aria-label="Include" checked type=checkbox><input aria-label="Title" required value="${esc(e.title)}"></div><div class=flex><input aria-label="Date" required type=date value="${e.d}"><input aria-label="Time" required type=time value="${e.t}"></div><select aria-label="Type">${['Assignment','Exam','Class','Reminder'].map(k=>'<option '+(k===e.kind?'selected':'')+'>'+k+'</option>').join('')}</select></div>`).join('')}
 if(c)$('#del').onclick=()=>{if(confirm('Delete course and all its events?')){db.courses=db.courses.filter(x=>x!==c);db.events=db.events.filter(e=>String(e.c)!=id);filter=null;modal.close();save()}}
 $('form').onsubmit=ev=>{ev.preventDefault();if(snapshot!==area.value+$('#yr').value&&(snapshot||area.value.trim()))return $('#scan').click()
 if(!c){c={id:uid(),color:colors[db.courses.length%colors.length]};db.courses.push(c)}
 c.name=$('#nameField').value;c.demo=false
+if(!c.grades?.length){const found=weights(area.value);c.grades=Array.from(document.querySelectorAll('#breakdown input:checked'),el=>found[el.value])}
 for(let r of document.querySelectorAll('.review')){let [yes,title,d,t,kind]=r.querySelectorAll('input,select');if(yes.checked&&!db.events.some(e=>String(e.c)==c.id&&e.title===title.value&&e.d===d.value&&e.t===t.value))db.events.push({id:uid(),c:c.id,title:title.value,d:d.value,t:t.value,kind:kind.value})}
 modal.close();tab='Courses';filter=c.id;save()}}
 
