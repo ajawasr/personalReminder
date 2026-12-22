@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Daybook · Course planner</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f8f5;color:#202f2d;font:15px 'Segoe UI',Arial,sans-serif}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:9px;border-radius:10px;font-weight:500}button:hover{background:#e9eeea}aside{position:fixed;inset:0 auto 0 0;width:225px;background:white;border-right:1px solid #e6e9e4;padding:32px 19px;overflow:auto}strong{display:flex;align-items:center;font-size:24px;letter-spacing:-1px;gap:10px;margin:0 9px 44px}aside button{display:flex;align-items:center;width:100%;gap:13px;padding:13px;text-align:left;margin:3px 0}svg{vertical-align:middle;flex-shrink:0}.active{background:#e2efe8;color:#19624e;font-weight:600}small{color:#697975;font-size:13px}aside small{display:block;margin:37px 12px 13px;letter-spacing:1.6px;font-size:11px;font-weight:bold}i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);flex-shrink:0}main{margin-left:225px;padding:32px 4%;max-width:1550px}header,.flex{display:flex;align-items:center;justify-content:space-between;gap:8px}h1,h2,p{margin:0}h1{font-size:28px;letter-spacing:-1px}h2{font-size:19px;letter-spacing:-.45px}.primary{background:#195d4c;color:white;padding:12px 17px}.primary:hover{background:#104336}.outline{background:white;border:1px solid #dce3de;padding:11px 15px}.hero{position:relative;isolation:isolate;background:#dcece3;border-radius:20px;margin:25px 0;padding:32px;overflow:hidden}.hero>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.hero h2{font:normal 38px Georgia;letter-spacing:-1.4px;margin:12px 0 7px}.hero p{font-size:14px}.hero button{padding:6px 0;margin-top:14px;font-size:14px}.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:21px;align-items:start}section{background:white;border:1px solid #e3e7e1;border-radius:18px;padding:22px;margin-bottom:21px;min-width:0}.week{display:grid;grid-template-columns:repeat(7,1fr);margin:18px 0 10px;gap:4px}.week button{font-size:17px;padding:10px 0}.week small{display:block;margin-bottom:7px;font-size:12px}.week .chosen{background:#205f50;color:white}.chosen small{color:white}.week div{height:10px;line-height:7px}.week i{width:5px;height:5px;margin:0 1px}.row{display:flex;align-items:center;gap:13px;border-top:1px solid #eef0ed;padding:17px 0}.row:last-child{padding-bottom:3px}.item{flex:1;text-align:left;min-width:0;overflow-wrap:anywhere;padding:4px;font-weight:600}.item small{display:block;margin-top:5px;font-weight:400}.date{text-align:center;width:47px;padding:7px 0;border-radius:11px;background:color-mix(in srgb,var(--c) 13%,white);font-size:18px;font-weight:600}.date small{display:block;font-size:10px;letter-spacing:1px;color:#354641}.time{font-size:13px;width:69px}.bar{width:4px;height:42px;border-radius:4px;background:var(--c)}input[type=checkbox]{width:18px;height:18px;accent-color:#195d4c;cursor:pointer}.link{color:#20705b;font-size:14px}.muted{padding:23px 0;color:#70817b}.done{text-decoration:line-through;opacity:.6}dialog{border:none;border-radius:18px;padding:26px;width:min(94%,550px);color:inherit}dialog::backdrop{background:#0c282660}label{display:block;margin:15px 0;font-size:14px}input:not([type=checkbox]),select,textarea{display:block;width:100%;padding:10px;border:1px solid #ccd7d2;border-radius:9px;margin-top:6px;background:white}label{flex:1;min-width:0}textarea{height:130px}.review{border-top:1px solid #ddd;padding:10px 0}.review input{min-width:0}.danger{color:#ab3e30}#notice{position:fixed;bottom:15px;right:15px;background:#163e35;color:white;padding:16px;max-width:90%;border-radius:12px}#notice:empty{display:none}
+@media(max-width:1050px){aside{width:186px;padding:24px 9px}main{margin-left:186px;padding:23px 2%}.grid{grid-template-columns:1fr 1fr;gap:10px}section{padding:14px}}
+@media(max-width:850px){aside{position:static;width:auto;padding:12px;display:flex;gap:4px;align-items:center;overflow:auto}aside small,aside .course{display:none}aside button{width:auto;padding:10px;font-size:13px;white-space:nowrap}aside button svg{display:none}strong{margin:0 8px;font-size:20px}main{margin:0;padding:16px}.grid{display:block}.hero{padding:20px;background:#dcece3}.hero>svg{opacity:.55;left:12%}.hero h2{font-size:30px}header{flex-wrap:wrap}header button{font-size:13px}h1{font-size:24px}}
+
+body::after{content:"";position:fixed;inset:0;background:url("rukia.jpg") center right/cover no-repeat;pointer-events:none;opacity:.05;z-index:2}
+#mode{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;margin:20px auto;width:fit-content}
+#mode span{width:44px;height:24px;background:#97aca5;border-radius:20px;padding:3px}
+#mode span:before{content:"";display:block;width:18px;height:18px;background:white;border-radius:50%;transition:transform .2s}
+html.dark{color-scheme:dark}
+.dark #mode span{background:#53b89f}
+.dark #mode span:before{transform:translateX(20px)}
+.dark body{background:#080a10;color:#ecf1f7}
+.dark section,.dark aside,.dark dialog,.dark .outline{background:#11151e;border-color:#282e3b}
+.dark .row,.dark .review{border-color:#282e3b}
+.dark input:not([type=checkbox]),.dark select,.dark textarea{background:#0b0f17;border-color:#394354}
+.dark small,.dark .muted{color:#b0bccb}
+.dark .link,.dark a{color:#91dfce}
+.dark button:hover,.dark .active{background:#243440;color:#b1f1de}
+.dark .primary,.dark .week .chosen{background:#24695c;color:white}
+.dark .hero{background:#101726}
+.dark .hero>svg{filter:grayscale(.55) brightness(.56) hue-rotate(42deg);opacity:.7}
+.dark .hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(95deg,#101726 5%,transparent 95%)}
+.dark .date{background:color-mix(in srgb,var(--c) 25%,#11151e)}
+.dark .date small{color:#e7ebfa}
+.dark .danger{color:#ff9898}
+@media(max-width:850px){#mode{margin:0;order:-1}#mode b{display:none}.dark .hero>svg{opacity:.38}}
+</style>
+<script>
+function theme(dark){
+document.documentElement.classList.toggle('dark',dark)
+localStorage.daybookTheme=dark?'dark':'light'
+document.getElementById('mode')?.setAttribute('aria-checked',String(dark))
+}
+theme(localStorage.daybookTheme!=='light')
+</script>
+<aside id=nav></aside><main id=page></main><dialog id=modal></dialog><div id=notice role=status></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+const date=d=>new Date(d+'T12:00'),key=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),today=()=>key(new Date()),add=(d,n)=>{let x=date(d);x.setDate(x.getDate()+n);return key(x)},fmt=(d,o)=>date(d).toLocaleDateString('en-US',o),time=t=>new Date('2000-01-01T'+t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})
+const colors=['#916ad6','#e18c45','#428acb','#36a88c','#d26a87']
+let db=JSON.parse(localStorage.daybook||'null')||{courses:['Data Structures','Calculus II','Physics I','Writing Seminar'].map((name,id)=>({name,id:String(id),color:colors[id],demo:true})),events:['Lecture • Room 204','Recitation • Hall B','Lab • Science Center','Problem set 6','Binary trees quiz','Lab report','Essay draft'].map((title,i)=>({id:i,title,c:String([0,1,2,1,0,2,3][i]),d:add(today(),[0,0,0,0,1,2,4][i]),t:['09:30','12:00','15:00','23:59','10:00','17:00','20:00'][i],kind:i<3?'Class':i===4?'Exam':'Assignment',demo:true}))}
+let day=today(),tab='Overview',weather='Queens · Checking weather…',filter=null
+const course=e=>db.courses.find(c=>c.id==e.c)||{name:'Personal',color:'#73877c'},save=()=>{localStorage.daybook=JSON.stringify(db);render()},dot=c=>'<i style="--c:'+c.color+'"></i>',uid=()=>Math.random().toString(36).slice(2)
+const paths=['M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z','M3 5h18v16H3z M7 3v4m10-4v4M3 10h18','M5 17h14l-1-4V9a6 6 0 0 0-12 0v4z M10 20q2 3 4 0','M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14','M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6']
+const icon=i=>'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[i]+'"/></svg>'
+function go(t,c=null){tab=t;filter=c;day=today();render()}
+function art(){return `<svg viewBox="0 0 1050 220" preserveAspectRatio="none" aria-hidden="true">
+<defs><linearGradient id="sky"><stop stop-color="#e1efe6"/><stop offset="1" stop-color="#bdddd9"/></linearGradient><g id="pine"><path d="M0 0 -13 34 -7 31 -20 55 -10 52 -24 78H24L10 52 20 55 7 31 13 34Z"/></g></defs>
+<path fill="url(#sky)" d="M0 0H1050V220H0z"/><circle fill="#fff1bf" cx="820" cy="78" r="49"/>
+<path fill="#99c4b9" d="M390 220Q530 160 610 169L735 87 785 123 900 61 1050 133V220"/>
+<path fill="#659f93" d="M445 220Q573 160 641 176T850 136Q940 75 1050 103V220"/>
+<path fill="#397c70" d="M511 220Q670 148 822 184L1050 120V220"/>
+<path fill="#1d544c" d="M700 220Q820 198 1050 162V220"/>
+${Array.from({length:38},(_,i)=>`<use href="#pine" fill="${i%2?'#245c51':'#387766'}" transform="translate(${1050-i*8} ${181+i*1.23}) scale(${(1-i/44)*(.6+(i*29%13)/10)}) translate(0 -77)"/>`).join('')}
+<path stroke="#305c55" stroke-width="2" fill="none" d="M640 60 q9-1 14 6 4-10 14-11m22-20q6 0 10 5 2-6 9-8m-25 47q6 0 9 4 2-6 9-8"/></svg>`}
+
+function rows(list,dates=false){return list.map(e=>`<div class=row style="--c:${course(e).color}">${dates?`<div class=date><small>${fmt(e.d,{month:'short'}).toUpperCase()}</small>${date(e.d).getDate()}</div>`:`<span class=time>${time(e.t)}</span><span class=bar></span>`}<button class="item ${e.done?'done':''}" onclick="edit('${e.id}')">${esc(e.title)}<small>${dot(course(e))} ${esc(course(e).name)} · ${dates?time(e.t):e.kind}</small></button>${e.kind==='Class'?'':`<input aria-label="Complete task" type=checkbox ${e.done?'checked':''} onchange="toggle('${e.id}')">`}</div>`).join('')||'<p class=muted>Nothing scheduled here yet.</p>'}
+function toggle(id){let e=db.events.find(e=>e.id==id);e.done=!e.done;save()}
+function move(n){day=add(day,n);render()}
+function render(){
+let list=db.events.filter(e=>filter===null||String(e.c)==filter).sort((a,b)=>(a.d+a.t).localeCompare(b.d+b.t)),tasks=list.filter(e=>e.kind!='Class'&&!e.done),start=add(day,-((date(day).getDay()+6)%7)),current=list.filter(e=>e.d===day)
+$('#nav').innerHTML=`<strong><svg width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="10" fill="#195d4c"/><path fill="#e3f2c4" d="M6 9Q12 8 16 12V26Q11 22 6 23M28 9Q22 8 18 12V26Q23 22 28 23"/></svg>Daybook</strong>`+['Overview','Schedule','Reminders','Courses'].map((t,i)=>`<button class="${tab===t?'active':''}" onclick="go('${t}')">${icon(i)}${t}</button>`).join('')+'<small>MY COURSES</small>'+db.courses.map(c=>`<button class=course onclick="go('Courses','${c.id}')">${dot(c)}${esc(c.name)}</button>`).join('')+'<button class="link course" onclick="importer()">＋ Add course</button>'
+$('#nav').insertAdjacentHTML('beforeend','<button id="mode" role="switch" aria-label="Dark mode" aria-checked="'+document.documentElement.classList.contains('dark')+'" onclick="theme(!document.documentElement.classList.contains(\'dark\'))">☀ <b>Light</b><span></span><b>Dark</b> ☾</button>')
+let schedule=`<section><div class=flex><h2>${fmt(day,{month:'long',year:'numeric'})}</h2><div><button aria-label="Previous week" onclick="move(-7)">❮</button><button onclick="day=today();render()">Today</button><button aria-label="Next week" onclick="move(7)">❯</button></div></div><div class=week>${Array.from({length:7},(_,i)=>{let d=add(start,i);return `<button class="${day===d?'chosen':''}" onclick="day='${d}';render()"><small>${fmt(d,{weekday:'short'})}</small>${date(d).getDate()}<div>${list.filter(e=>e.d===d).slice(0,3).map(e=>dot(course(e))).join('')}</div></button>`}).join('')}</div><div class=flex><h2>${day===today()?"Today’s schedule":fmt(day,{weekday:'long',day:'numeric',month:'short'})}</h2><button class=link onclick="edit()">＋ Add</button></div>${rows(current)}</section>`
+$('#page').innerHTML=`<header><h1>${tab}</h1><div><button class=outline onclick="importer()">${icon(4)} Import syllabus</button> <button class=primary onclick="edit()">＋ Add event</button></div></header>`+
+(tab==='Overview'?`<div class=hero>${art()}<b>${fmt(today(),{weekday:'long',month:'long',day:'numeric'})}</b><h2>Good ${new Date().getHours()<12?'morning':new Date().getHours()<18?'afternoon':'evening'}!</h2><p>You have ${list.filter(e=>e.d===today()&&e.kind==='Class').length} classes and ${tasks.filter(e=>e.d===today()).length} tasks due today.</p><button onclick="forecast()"><span id=clock></span>　·　<span id=weather>${weather}</span></button></div><div class=grid>${schedule}<section><div class=flex><h2>Upcoming deadlines</h2><button class=link onclick="go('Reminders')">View all →</button></div>${rows(tasks.slice(0,5),true)}</section></div>`:
+tab==='Schedule'?`<label>Jump to date<input type=date value="${day}" onchange="if(this.value){day=this.value;render()}"></label>${schedule}<section><h2>From ${fmt(day,{month:'short',day:'numeric'})} onward</h2>${rows(list.filter(e=>e.d>=day),true)}</section>`:
+tab==='Reminders'?`<p class=muted>Browser alerts run while Daybook is open. For iPhone reminders, export your calendar and open the .ics attachment in Apple Mail. Verify alerts in Calendar. This is a one-time import excluding samples and completed events.</p><button class=outline onclick="alerts()">Enable browser alerts</button> <button class=primary onclick="calendar()">Export to Apple Calendar (.ics)</button><p style="height:18px"></p><section><h2>Overdue</h2>${rows(tasks.filter(past),true)}<h2>Upcoming</h2>${rows(tasks.filter(e=>!past(e)),true)}<h2>Completed</h2>${rows(list.filter(e=>e.done),true)}</section>`:
+`<p class=muted><button onclick="go('Courses')">All courses</button> · <button onclick="importer()">Add course</button></p>${db.courses.filter(c=>filter===null||c.id==filter).map(c=>`<section><div class=flex><h2>${dot(c)} ${esc(c.name)}</h2><button onclick="importer('${c.id}')">Edit / import</button></div>${rows(list.filter(e=>String(e.c)==c.id),true)}</section>`).join('')}`)+
+(db.courses.some(c=>c.demo)?'<small>Sample courses are shown. <button class=link onclick="clearDemo()">Remove sample data</button></small>':'')
+tick()}
+function clearDemo(){if(confirm('Remove sample courses and their events?')){db.events=db.events.filter(e=>!e.demo);db.courses=db.courses.filter(c=>!c.demo);filter=null;save()}}
+function show(title,body){$('#modal').innerHTML='<div class=flex><h2>'+title+'</h2><button onclick="modal.close()" aria-label="Close">✕</button></div>'+body;$('#modal').showModal()}
+function edit(id){
+let e=db.events.find(x=>x.id==id)||{title:'',d:day,t:'12:00',kind:'Assignment',c:filter??''}
+show(id?'Edit event':'Add event',`<form><label>Title<input required name=title value="${esc(e.title)}"></label><label>Course<select name=c><option value="">Personal</option>${db.courses.map(c=>`<option value="${c.id}" ${String(e.c)==c.id&&e.c!==''?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label><label>Type<select name=kind>${['Class','Assignment','Exam','Reminder'].map(k=>`<option ${k===e.kind?'selected':''}>${k}</option>`).join('')}</select></label><div class=flex><label>Date<input name=d required type=date value="${e.d}"></label><label>Local time<input name=t required type=time value="${e.t}"></label></div><label>Alert before event (minutes)<input type=number min=0 name=lead required value="${e.lead??30}"></label>${id?'<button type=button class=danger id=remove>Delete event</button>':'<label>Repeat weekly until (optional)<input type=date name=end></label>'}<button class=primary>Save event</button></form>`)
+if(id)$('#remove').onclick=()=>{db.events=db.events.filter(x=>x!==e);modal.close();save()}
+$('form').onsubmit=ev=>{ev.preventDefault();let data=Object.fromEntries(new FormData(ev.target));if(data.end&&(data.end<data.d||data.end>add(data.d,730)))return alert('Choose an end date within two years of the start.')
+if(id)Object.assign(e,data,{sent:false,demo:false});else for(let d=data.d;d<= (data.end||data.d);d=add(d,7))db.events.push({...data,d,id:uid()})
+day=data.d;modal.close();save()}}
+
+function parse(text,year){
+let result=[]
+for(let line of text.split(/\r?\n/)){
+let m=line.match(/\b(?:(\d{4})-(\d{1,2})-(\d{1,2})|(\d{1,2})[\/-](\d{1,2})(?:[\/-](\d{4}|\d{2}))?|(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s+(\d{4}))?)\b/i)
+if(!m)continue
+let y=+(m[1]||m[6]||m[9]||year),mo=+(m[2]||m[4]||1+'jan feb mar apr may jun jul aug sep oct nov dec'.split(' ').indexOf(m[7]?.toLowerCase())),n=+(m[3]||m[5]||m[8])
+if(y<100)y+=2000
+let dt=new Date(y,mo-1,n)
+if(dt.getMonth()!=mo-1||dt.getDate()!=n)continue
+let title=line.replace(m[0],''),clock=title.match(/\b([01]?\d|2[0-3])(?::([0-5]\d)\s*(am|pm)?|\s*(am|pm))\b/i),t='23:59'
+if(clock){let ap=(clock[3]||clock[4])?.toLowerCase(),h=ap?+clock[1]%12+(ap==='pm'?12:0):+clock[1];t=String(h).padStart(2,'0')+':'+(clock[2]||'00');title=title.replace(clock[0],'')}
+title=title.replace(/^[\s:|–—-]+|[\s:|–—-]+$/g,'')||'Course date'
+result.push({title,d:key(dt),t,kind:/exam|midterm|quiz|final/i.test(title)?'Exam':/lecture|class meeting/i.test(title)?'Class':'Assignment'})
+}
+return result}
+async function readFile(f){
+if(!/\.pdf$/i.test(f.name))return f.text()
+let pdf=await import('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs')
+pdf.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs'
+let doc=await pdf.getDocument({data:await f.arrayBuffer()}).promise,out=''
+for(let i=1;i<=doc.numPages;i++){let page=await doc.getPage(i),content=await page.getTextContent();for(let a of content.items)out+=(a.str||'')+(a.hasEOL?'\n':' ');out+='\n'}
+return out}
+function importer(id){
+let c=db.courses.find(x=>x.id==id)
+show(c?'Update course':'Import syllabus',`<form><div class=flex><label>Course name<input id=nameField required value="${esc(c?.name||'')}" placeholder="e.g. Calculus II"></label><label>Default year<input id=yr required type=number min=1900 max=2200 value="${new Date().getFullYear()}"></label></div><label>Syllabus file (text PDF or TXT)<input id=file type=file accept=".pdf,.txt"></label><label>Or paste your syllabus<textarea placeholder="Jan 25 – Problem set 1 due 5 PM&#10;02/12 – Midterm"></textarea></label><small>One US date per line. Missing times default to 11:59 PM. Review before saving. Leave blank to save only the course.</small><p id=msg></p><button type=button class=outline id=scan>Review dates</button><div id=review></div><button class=primary>Save course</button>${c?'<button type=button class=danger id=del>Delete course</button>':''}</form>`)
+let area=$('textarea'),msg=$('#msg'),review=$('#review'),snapshot=''
+$('#file').onchange=async ev=>{let f=ev.target.files[0];if(!f)return;msg.textContent='Reading…';try{area.value=await readFile(f);msg.textContent=area.value.trim()?'':'No text found. Paste the syllabus instead.'}catch{msg.textContent='Could not read file. PDF loading needs internet. Try pasting text.'}}
+$('#scan').onclick=()=>{snapshot=area.value+$('#yr').value;let events=parse(area.value,$('#yr').value);msg.textContent=events.length+' dates found. Uncheck any to skip.'
+review.innerHTML=events.map(e=>`<div class=review><div class=flex><input aria-label="Include" checked type=checkbox><input aria-label="Title" required value="${esc(e.title)}"></div><div class=flex><input aria-label="Date" required type=date value="${e.d}"><input aria-label="Time" required type=time value="${e.t}"></div><select aria-label="Type">${['Assignment','Exam','Class','Reminder'].map(k=>'<option '+(k===e.kind?'selected':'')+'>'+k+'</option>').join('')}</select></div>`).join('')}
+if(c)$('#del').onclick=()=>{if(confirm('Delete course and all its events?')){db.courses=db.courses.filter(x=>x!==c);db.events=db.events.filter(e=>String(e.c)!=id);filter=null;modal.close();save()}}
+$('form').onsubmit=ev=>{ev.preventDefault();if(snapshot!==area.value+$('#yr').value&&(snapshot||area.value.trim()))return $('#scan').click()
+if(!c){c={id:uid(),color:colors[db.courses.length%colors.length]};db.courses.push(c)}
+c.name=$('#nameField').value;c.demo=false
+for(let r of document.querySelectorAll('.review')){let [yes,title,d,t,kind]=r.querySelectorAll('input,select');if(yes.checked&&!db.events.some(e=>String(e.c)==c.id&&e.title===title.value&&e.d===d.value&&e.t===t.value))db.events.push({id:uid(),c:c.id,title:title.value,d:d.value,t:t.value,kind:kind.value})}
+modal.close();tab='Courses';filter=c.id;save()}}
+
+const stamp=e=>new Date(e.d+'T'+e.t).getTime(),past=e=>stamp(e)<Date.now()
+async function alerts(){if(!window.Notification)return alert('This browser does not support alerts here. Use calendar export.');alert('Browser notification permission: '+await Notification.requestPermission())}
+function tick(){
+let now=new Date()
+if($('#clock'))$('#clock').textContent=now.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})
+for(let e of db.events){if(e.done||e.sent||e.demo||past(e)||stamp(e)-Date.now()>60000*(e.lead??30))continue
+let message=course(e).name+' · '+e.title+' at '+time(e.t)
+$('#notice').textContent=message;$('#notice').onclick=()=>$('#notice').textContent=''
+try{if(window.Notification?.permission==='granted')new Notification(message)}catch{}
+e.sent=true;localStorage.daybook=JSON.stringify(db)}}
+function calendar(){
+let lines=['BEGIN:VCALENDAR','VERSION:2.0','CALSCALE:GREGORIAN','X-WR-CALNAME:Daybook','PRODID:-//Daybook//Planner//EN']
+for(let e of db.events.filter(e=>!e.done&&!e.demo)){
+let summary=(course(e).name+' - '+e.title).replace(/[\\;,]/g,'\\$&').replace(/[\r\n]/g,' ')
+lines.push('BEGIN:VEVENT','UID:'+e.id+'@daybook.local','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z','DTSTART:'+new Date(stamp(e)).toISOString().replace(/[-:]/g,'').split('.')[0]+'Z','SUMMARY:'+summary,'BEGIN:VALARM','TRIGGER:-PT'+(e.lead??30)+'M','ACTION:DISPLAY','DESCRIPTION:'+summary,'END:VALARM','END:VEVENT')}
+if(lines.length===5)return alert('Add a personal event or import a course first. Samples are excluded.')
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.concat('END:VCALENDAR','').join('\r\n')],{type:'text/calendar'}));a.download='Daybook.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+async function forecast(){
+try{let res=await fetch('https://api.open-meteo.com/v1/forecast?latitude=40.72&longitude=-73.84&current=temperature_2m,weather_code&temperature_unit=fahrenheit',{signal:AbortSignal.timeout(8000)}),{current:c}=await res.json();weather='Queens · '+Math.round(c.temperature_2m)+'°F '+(c.weather_code===0?'Clear':c.weather_code<=3?'Cloudy':c.weather_code<=48?'Fog':c.weather_code<71?'Rain':c.weather_code<=77?'Snow':c.weather_code>=95?'Storms':'Showers')}
+catch{weather='Queens · Weather unavailable ↻'}
+if($('#weather'))$('#weather').textContent=weather}
+render();forecast();setInterval(tick,15000);setInterval(forecast,1800000)
+</script>
+<footer style="text-align:center;padding:16px"><small>Saved in this browser · Local time · Weather by <a href="https://open-meteo.com/">Open-Meteo</a></small></footer></html>
+
