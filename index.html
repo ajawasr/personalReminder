@@ -120,6 +120,59 @@ summary{cursor:pointer;font-weight:600;color:var(--accent)}
 @media(max-width:1070px){aside button svg{display:none}.widgets{grid-template-columns:1fr}.timerBody{gap:20px}#anime{max-width:210px}}
 @media(max-width:850px){aside{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:12px 2vw;gap:1px}strong{grid-column:1/5}#mode{grid-column:5;justify-self:end}aside button{padding:10px 0;font-size:clamp(10px,2.7vw,14px)}#mode{font-size:13px;padding:5px}.timerBody{gap:10px}.subjects{flex-wrap:nowrap;overflow:auto}.subjects button{white-space:nowrap}.gradebar button{width:auto}}
 @media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+#bulkSwitch{display:inline-flex;align-items:center;gap:8px;font-size:14px}
+#bulkSwitch span{display:inline-block;width:34px;border-radius:20px;background:var(--sub);padding:3px}
+#bulkSwitch span:before{content:'';display:block;width:15px;height:15px;background:white;border-radius:50%;transition:transform .18s}
+#bulkSwitch[aria-checked=true] span{background:#c05e4b}
+#bulkSwitch[aria-checked=true] span:before{transform:translateX(13px)}
+#bulkTools:not([hidden]){display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:12px;padding:10px;border-radius:14px;background:var(--pop);border:1px solid var(--line)}
+#bulkTools small{flex-basis:100%;padding:4px}
+#deletePicked{background:#ad4539;color:white;margin-left:auto}
+#deletePicked:disabled{opacity:.5;cursor:default}
+.gradeTools,.gradeTools>div{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+#book .catRow{background:color-mix(in srgb,var(--accent) 13%,var(--pop));font-weight:650;font-size:14px}
+#book .catRow [col-id=name]{border-left:4px solid var(--stripe);padding-left:4px}
+#book .catRow [col-id=theName]{font-size:15px}
+#book .subRow,#book .dropRow{font-size:13px;background:var(--pop)}
+#book .indent{display:inline-flex;align-items:center;gap:8px;padding-left:17px;color:var(--sub);font-weight:500}
+#book .indent:before{content:'';display:inline-block;width:13px;height:17px;margin-top:-15px;border-left:1.5px solid var(--stripe);border-bottom:1.5px solid var(--stripe);border-radius:0 0 0 5px}
+#book .bucket{display:inline-block;width:13px;height:10px;border-radius:2px;background:var(--stripe);position:relative;margin:0 7px 0 1px}
+#book .bucket:before{content:'';position:absolute;top:-2px;left:0;width:7px;height:4px;background:inherit;border-radius:2px}
+#book .catRow button{font-size:18px}
+#book .dropRow [col-id=name]{text-decoration:line-through}
+#book .ag-cell input[type=checkbox]{margin:0 5px 0 0;vertical-align:middle;accent-color:var(--accent)}
+#book .pickedRow{background:color-mix(in srgb,#e87966 23%,var(--pop))}
+#book .ag-cell[col-id=name]{cursor:text}
+#book .ag-cell[col-id=name] button{cursor:pointer}
+#book .ag-cell[col-id=name] .ag-cell-value{overflow:hidden;text-overflow:ellipsis}
+.hero{margin-bottom:20px}
+.skyPanel{display:grid;grid-template-columns:.87fr 1.3fr;padding:0;overflow:hidden;gap:0;min-height:128px}
+.timeFace{display:flex;align-items:center;gap:clamp(12px,1.5vw,24px);padding:15px 6%}
+.timeFace svg{width:clamp(66px,6.6vw,95px);flex:none;filter:drop-shadow(0 4px 6px #0001)}
+.skyPanel small{font-size:10px;letter-spacing:1.6px;font-weight:650}
+#digital,.temp{font:400 clamp(30px,2.9vw,46px)/1.25 Georgia,serif;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-1.4px}
+#digital small{font:600 12px 'Segoe UI',sans-serif;color:var(--accent);letter-spacing:.4px}
+#zone{color:var(--sub);font-size:13px}
+#skyWeather{display:flex;align-items:center;position:relative;overflow:hidden;border-radius:0;text-align:left;padding:18px 5%;gap:4px;color:#3c3030;background:linear-gradient(115deg,#ffebc9,#eda573);font-size:13px}
+#skyWeather.night{background:linear-gradient(115deg,#383450,#595179 65%,#9a758a);color:#fff5e6}
+#skyWeather.rainy{background:linear-gradient(115deg,#e0e6ea,#94a4b5);color:#242c40}
+#skyWeather small{color:inherit;opacity:.87}
+#skyWeather>div{z-index:1;text-shadow:0 1px 2px #0001}
+#skyWeather svg{height:100%;max-width:45%;position:absolute;bottom:0;right:0}
+#skyWeather:hover{filter:brightness(1.06)}
+.temp span{font:600 14px 'Segoe UI',sans-serif;letter-spacing:0;vertical-align:middle}
+.blink{animation:pulse 2s infinite}
+.drift{animation:drift 8s infinite alternate ease-in-out}
+.star{animation:pulse 3s infinite}
+.fall{animation:fall 1.5s linear infinite}
+.sunDisk{animation:glow 4s infinite alternate}
+@keyframes glow{to{filter:drop-shadow(0 0 8px #fff0ad)}}
+@keyframes pulse{50%{opacity:.32}}
+@keyframes drift{from{transform:translateX(-10px)}to{transform:translateX(13px)}}
+@keyframes fall{from{transform:translate(3px,-5px);opacity:0}50%{opacity:1}to{transform:translate(-6px,21px);opacity:0}}
+@media(max-width:1100px){#skyWeather svg{max-width:39%}.temp span{font-size:12px}.timeFace svg{width:64px}}
+@media(max-width:650px){.skyPanel{grid-template-columns:1fr}.timeFace{padding:12px 6%;justify-content:center;gap:24px}.timeFace svg{width:76px}#skyWeather{min-height:113px;padding:14px 6%}#digital,.temp{font-size:36px}.gradeTools>div{font-size:13px}#book .indent{padding-left:11px}}
+@media(prefers-reduced-motion:reduce){.blink,.drift,.star,.fall,.sunDisk{animation:none}}
 </style><script src="ag-grid-community.min.js"></script>
 <script>
 function theme(dark){
@@ -135,7 +188,7 @@ const $=s=>document.querySelector(s),esc=s=>String(s).replaceAll('&','&amp;').re
 const date=d=>new Date(d+'T12:00'),key=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),today=()=>key(new Date()),add=(d,n)=>{let x=date(d);x.setDate(x.getDate()+n);return key(x)},fmt=(d,o)=>date(d).toLocaleDateString('en-US',o),time=t=>new Date('2000-01-01T'+t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})
 const colors=['#916ad6','#e18c45','#428acb','#36a88c','#d26a87']
 let db=JSON.parse(localStorage.daybook||'null')||{courses:['Data Structures','Calculus II','Physics I','Writing Seminar'].map((name,id)=>({name,id:String(id),color:colors[id],demo:true})),events:['Lecture • Room 204','Recitation • Hall B','Lab • Science Center','Problem set 6','Binary trees quiz','Lab report','Essay draft'].map((title,i)=>({id:i,title,c:String([0,1,2,1,0,2,3][i]),d:add(today(),[0,0,0,0,1,2,4][i]),t:['09:30','12:00','15:00','23:59','10:00','17:00','20:00'][i],kind:i<3?'Class':i===4?'Exam':'Assignment',demo:true}))}
-let day=today(),tab='Overview',weather='Queens · Checking weather…',filter=null
+let day=today(),tab='Overview',filter=null
 const course=e=>db.courses.find(c=>c.id==e.c)||{name:'Personal',color:'#73877c'},save=()=>{localStorage.daybook=JSON.stringify(db);render()},dot=c=>'<i style="--c:'+c.color+'"></i>',uid=()=>Math.random().toString(36).slice(2)
 const paths=['M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z','M3 5h18v16H3z M7 3v4m10-4v4M3 10h18','M5 17h14l-1-4V9a6 6 0 0 0-12 0v4z M10 20q2 3 4 0','M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14','M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6']
 paths.push('M3 20h18M6 16v-5M12 16V4M18 16V8');const icon=i=>'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[i]+'"/></svg>'
@@ -143,18 +196,18 @@ function go(t,c=null){tab=t;filter=c;day=today();render()}
 function rows(list,dates=false){return list.map(e=>`<div class=row style="--c:${course(e).color}">${dates?`<div class=date><small>${fmt(e.d,{month:'short'}).toUpperCase()}</small>${date(e.d).getDate()}</div>`:`<span class=time>${time(e.t)}</span><span class=bar></span>`}<button class="item ${e.done?'done':''}" onclick="edit('${e.id}')">${esc(e.title)}<small>${dot(course(e))} ${esc(course(e).name)} · ${dates?time(e.t):e.kind}</small></button>${e.kind==='Class'?'':`<input aria-label="Complete task" type=checkbox ${e.done?'checked':''} onchange="toggle('${e.id}')">`}</div>`).join('')||'<p class=muted>Nothing scheduled here yet.</p>'}
 function toggle(id){let e=db.events.find(e=>e.id==id);e.done=!e.done;save()}
 function move(n){day=add(day,n);render()}
-function render(){if(gridApi){gridApi.stopEditing();gridApi.destroy();gridApi=null}
+function render(){bulk=false;picked.clear();if(gridApi){gridApi.stopEditing();gridApi.destroy();gridApi=null}
 let list=db.events.filter(e=>filter===null||String(e.c)==filter).sort((a,b)=>(a.d+a.t).localeCompare(b.d+b.t)),tasks=list.filter(e=>e.kind!='Class'&&!e.done),start=add(day,-((date(day).getDay()+6)%7)),current=list.filter(e=>e.d===day)
 $('#nav').innerHTML=`<strong><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="38" height="38"><rect width="44" height="44" rx="14" fill="#efb598"/><path fill="#292324" d="M25 7a15 15 0 1 0 12 20A14 14 0 0 1 25 7Z M31 8Q32 15 38 16Q32 17 31 24Q30 17 24 16Q30 15 31 8"/></svg>Daybook</strong>`+['Overview','Schedule','Reminders','Courses','Grades'].map((t,i)=>`<button class="${tab===t?'active':''}" onclick="go('${t}')">${icon(i)}${t}</button>`).join('')
 $('#nav').insertAdjacentHTML('beforeend','<button id="mode" role="switch" aria-label="Dark mode" aria-checked="'+document.documentElement.classList.contains('dark')+'" onclick="theme(!document.documentElement.classList.contains(\'dark\'))">☀ <span></span> ☾</button>')
 let schedule=`<section><div class=flex><h2>${fmt(day,{month:'long',year:'numeric'})}</h2><div><button aria-label="Previous week" onclick="move(-7)">❮</button><button onclick="day=today();render()">Today</button><button aria-label="Next week" onclick="move(7)">❯</button></div></div><div class=week>${Array.from({length:7},(_,i)=>{let d=add(start,i);return `<button class="${day===d?'chosen':''}" onclick="day='${d}';render()"><small>${fmt(d,{weekday:'short'})}</small>${date(d).getDate()}<div>${list.filter(e=>e.d===d).slice(0,3).map(e=>dot(course(e))).join('')}</div></button>`}).join('')}</div><div class=flex><h2>${day===today()?"Today’s schedule":fmt(day,{weekday:'long',day:'numeric',month:'short'})}</h2><button class=link onclick="edit()">＋ Add</button></div>${rows(current)}</section>`
 $('#page').innerHTML=`<header><h1>${tab}</h1><div><button class=outline onclick="importer()">${icon(4)} Import syllabus</button> <button class=primary onclick="edit()">＋ Add event</button></div></header>`+
-(tab==='Overview'?`<div class=hero><b>${fmt(today(),{weekday:'long',month:'long',day:'numeric'})}</b><h2>Good ${new Date().getHours()<12?'morning':new Date().getHours()<18?'afternoon':'evening'}!</h2><p>You have ${list.filter(e=>e.d===today()&&e.kind==='Class').length} classes and ${tasks.filter(e=>e.d===today()).length} task${tasks.filter(e=>e.d===today()).length===1?'':'s'} due today.</p><button onclick="forecast()"><span id=clock></span> <em> / </em> <span id=weather>${weather}</span></button></div>${widgets(list)}<div class=grid>${schedule}<section><div class=flex><h2>Deadlines</h2><button class=link onclick="go('Reminders')">View all →</button></div>${rows(tasks.slice(0,5),true)}</section></div>`:
+(tab==='Overview'?`<div class=hero><b>${fmt(today(),{weekday:'long',month:'long',day:'numeric'})}</b><h2>Good ${new Date().getHours()<12?'morning':new Date().getHours()<18?'afternoon':'evening'}!</h2><p>You have ${list.filter(e=>e.d===today()&&e.kind==='Class').length} classes and ${tasks.filter(e=>e.d===today()).length} task${tasks.filter(e=>e.d===today()).length===1?'':'s'} due today.</p></div>${skyWidget()}${widgets(list)}<div class=grid>${schedule}<section><div class=flex><h2>Deadlines</h2><button class=link onclick="go('Reminders')">View all →</button></div>${rows(tasks.slice(0,5),true)}</section></div>`:
 tab==='Grades'?gradePage():tab==='Schedule'?`<label>Jump to date<input type=date value="${day}" onchange="if(this.value){day=this.value;render()}"></label>${schedule}<section><h2>From ${fmt(day,{month:'short',day:'numeric'})} onward</h2>${rows(list.filter(e=>e.d>=day),true)}</section>`:
 tab==='Reminders'?`<p class=muted>Browser alerts run while Daybook is open. For iPhone reminders, export your calendar and open the .ics attachment in Apple Mail. Verify alerts in Calendar. This is a one-time import excluding samples and completed events.</p><button class=outline onclick="alerts()">Enable browser alerts</button> <button class=primary onclick="calendar()">Export to Apple Calendar (.ics)</button><p style="height:18px"></p><section><h2>Overdue</h2>${rows(tasks.filter(past),true)}<h2>Upcoming</h2>${rows(tasks.filter(e=>!past(e)),true)}<h2>Completed</h2>${rows(list.filter(e=>e.done),true)}</section>`:
 `<p class=muted><button onclick="go('Courses')">All courses</button> · <button onclick="importer()">Add course</button></p>${db.courses.filter(c=>filter===null||c.id==filter).map(c=>`<section><div class=flex><h2>${dot(c)} ${esc(c.name)}</h2><button onclick="importer('${c.id}')">Edit / import</button></div>${gradeBar(c)}${rows(list.filter(e=>String(e.c)==c.id),true)}</section>`).join('')}`)+
 (db.courses.some(c=>c.demo)?'<small>Sample courses are shown. <button class=link onclick="clearDemo()">Remove sample data</button></small>':'')
-setupGrades();drawGif();updateClock();tick()}
+setupGrades();liveTime();drawGif();updateClock();tick()}
 function clearDemo(){if(confirm('Remove sample courses and their events?')){db.events=db.events.filter(e=>!e.demo);db.courses=db.courses.filter(c=>!c.demo);filter=null;save()}}
 function show(title,body){$('#modal').innerHTML='<div class=flex><h2>'+title+'</h2><button onclick="modal.close()" aria-label="Close">✕</button></div>'+body;$('#modal').showModal()}
 function edit(id){
@@ -262,8 +315,8 @@ function gradePage(){
  <input aria-label="Syllabus file" type=file accept=".pdf,.txt" id=gradefile>
  <textarea id=grading placeholder="Exam 1  25%*&#10;Exam 2  25%*&#10;Final exam  50%" aria-label="Grading breakdown"></textarea>
  <button class=outline onclick="scanGrades()">Find weights</button><div id=found></div></details>
- <div class="flex gradeTools"><h2>Gradebook</h2><div><button onclick="foldAll()">Toggle all</button> <button class=primary onclick="newCategory()">＋ Category</button></div></div>
- <p class=tip>Click a cell to edit. Use + on a category to add assignments. Category scores and forecasts are percentages. Assignment scores and forecasts are points.</p>
+ <div class="flex gradeTools"><h2>Gradebook</h2><div><button id=undoDelete class=link hidden onclick="undoDelete()">↶ Undo delete</button><button id=bulkSwitch role=switch aria-checked=false onclick="setBulk()"><span></span>Bulk delete</button><button onclick="foldAll()">Toggle all</button> <button class=primary onclick="newCategory()">＋ Category</button></div></div>
+ <div id=bulkTools hidden><small>Confirmations off. Selecting a category also selects its assignments, including hidden ones.</small><button onclick="selectWork(true)">Select all assignments</button><button onclick="selectWork(false)">Clear</button><button id=deletePicked onclick="deleteSet(picked)">Delete selected</button></div><p class=tip>Click a cell to edit. Use + on a category to add assignments. Category scores and forecasts are percentages. Assignment scores and forecasts are points.</p>
  <div id=book class="ag-theme-quartz"></div>
  <p class=tip>Earned points take priority over forecasts. A category score is used until its first assignment is graded. A category forecast overrides the projected average. Drops start once there are more scores than drops.</p>
  <label class=policy><input type=checkbox id=replaceRule ${c.replace?'checked':''}> Replace the lower of two numbered midterm grades with a higher final exam grade. Zeros stay unchanged.</label>`
@@ -275,7 +328,7 @@ function scanGrades(){
  const c=currentCourse()
  const chosen=Array.from(box.querySelectorAll('input:checked'),el=>rows[el.value])
  if(!chosen.length)return
- c.grades=mergeGrades(c.grades,chosen)
+ historyByCourse.delete(c);c.grades=mergeGrades(c.grades,chosen)
  if(ruleIn(text))c.replace=true
  storeGrades();render()
  }
@@ -301,7 +354,7 @@ function refreshBook(focus){
  storeGrades();totals()
  const data=gridRows()
  gridApi.setGridOption('rowData',data)
- gridApi.refreshCells({force:true})
+ gridApi.refreshCells({force:true});updateBulk()
  if(focus)requestAnimationFrame(()=>{
  const rowIndex=data.findIndex(x=>x.id===focus)
  if(rowIndex<0||!gridApi)return
@@ -323,11 +376,74 @@ function addAssignment({r,i}){
  r.items.push({name:'Assignment '+(r.items.length+1),got:'',max:100,plan:''})
  refreshBook('cat'+i+'a'+(r.items.length-1))
 }
-function removeGrade({r,i,a,j}){
- if(!confirm('Remove '+(a||r).name+(a?'?':' and its assignments?')))return
- if(a)r.items.splice(j,1);else currentCourse().grades.splice(i,1)
- refreshBook()
+let bulk=false,picked=new Set()
+const historyByCourse=new WeakMap()
+function deletionHistory(){
+ const course=currentCourse()
+ if(!historyByCourse.has(course))historyByCourse.set(course,[])
+ return historyByCourse.get(course)
 }
+function setBulk(){
+ gridApi.stopEditing()
+ bulk=!bulk;picked.clear()
+ gridApi.redrawRows();updateBulk()
+}
+function updateBulk(){
+ if(!$('#bulkSwitch'))return
+ $('#bulkSwitch').setAttribute('aria-checked',String(bulk))
+ $('#bulkTools').hidden=!bulk
+ $('#undoDelete').hidden=!deletionHistory().length
+ const count=[...picked].reduce((n,x)=>n+1+(x.items?.length||0),0)
+ $('#deletePicked').disabled=!count
+ $('#deletePicked').textContent='Delete selected ('+count+')'
+}
+function selectWork(all){
+ const rows=currentCourse().grades
+ picked=new Set(all?rows.flatMap(r=>r.items||[]):[])
+ gridApi.redrawRows();updateBulk()
+}
+function deleteSet(targets){
+ const rows=currentCourse().grades,removed=[]
+ function take(list){
+  if(!list)return
+  for(let i=list.length-1;i>=0;i--){
+   const item=list[i]
+   if(targets.has(item)){removed.push({list,item,i});list.splice(i,1)}
+   else if(item.items)take(item.items)
+  }
+ }
+ take(rows)
+ if(!removed.length)return
+ const history=deletionHistory()
+ history.push(removed);if(history.length>30)history.shift()
+ picked.clear();refreshBook();gridApi.redrawRows();updateBulk()
+}
+function undoDelete(){
+ const last=deletionHistory().pop()
+ if(!last)return
+ for(const {list,item,i} of last.reverse())list.splice(i,0,item)
+ picked.clear();refreshBook();gridApi.redrawRows();updateBulk()
+}
+function removeGrade({r,a}){
+ if(!bulk&&!confirm('Remove '+(a||r).name+(a?'?':' and its assignments?')))return
+ deleteSet(new Set([a||r]))
+}
+function pickCell(d){
+ const input=document.createElement('input'),obj=d.a||d.r
+ input.type='checkbox';input.setAttribute('aria-label','Select '+obj.name)
+ input.checked=picked.has(obj)||picked.has(d.r)
+ input.disabled=!!d.a&&picked.has(d.r)
+ input.onmousedown=e=>e.stopPropagation()
+ input.onclick=e=>e.stopPropagation()
+ input.onchange=()=>{
+ if(input.checked){picked.add(obj);if(!d.a)for(const a of d.r.items||[])picked.delete(a)}
+ else picked.delete(obj)
+ updateBulk();gridApi.redrawRows()
+ }
+ return input
+}
+
+
 function gradeButton(text,label,fn){
  const b=document.createElement('button');b.textContent=text;b.title=label;b.setAttribute('aria-label',label)
  b.onmousedown=e=>e.stopPropagation()
@@ -336,8 +452,10 @@ function gradeButton(text,label,fn){
 }
 function nameCell({data:d}){
  const span=document.createElement('span')
+ if(bulk)span.append(pickCell(d))
  if(!d.a)span.append(gradeButton(d.r.fold?'▸':'▾','Toggle '+d.r.name,()=>{d.r.fold=!d.r.fold;refreshBook()}))
  else span.className='indent'
+ if(!d.a){const folder=document.createElement('span');folder.className='bucket';span.append(folder)}
  span.append(document.createTextNode((d.a||d.r).name))
  return span
 }
@@ -374,7 +492,7 @@ function gradeCol(id,title,width,usable,get){
 function setupGrades(){
  if(!$('#book'))return
  totals()
- $('#replaceRule').onchange=e=>{currentCourse().replace=e.target.checked;refreshBook()}
+ updateBulk();$('#replaceRule').onchange=e=>{currentCourse().replace=e.target.checked;refreshBook()}
  $('#gradefile').onchange=async e=>{
  const file=e.target.files[0],box=$('#found'),area=$('#grading')
  if(!file)return
@@ -383,14 +501,16 @@ function setupGrades(){
  }
  const cat=d=>!d.a,manual=d=>!d.a&&!d.r.items?.some(x=>x.got!=='')
  gridApi=agGrid.createGrid($('#book'),{
- theme:'legacy',rowData:gridRows(),getRowId:p=>p.data.id,rowHeight:49,headerHeight:44,
+ theme:'legacy',rowData:gridRows(),getRowId:p=>p.data.id,getRowHeight:p=>p.data.a?39:54,headerHeight:44,
+ getRowStyle:p=>({'--stripe':colors[p.data.i%colors.length]}),
+ rowClassRules:{pickedRow:p=>picked.has(p.data.a)||picked.has(p.data.r)},
  defaultColDef:{sortable:false,resizable:true,suppressHeaderMenuButton:true},
  singleClickEdit:true,stopEditingWhenCellsLoseFocus:true,undoRedoCellEditing:true,
  overlayNoRowsTemplate:'<span>Import weights or add a category to begin.</span>',
  getRowClass:({data:d})=>!d.a?'catRow':average(d.r,false).dropped.includes(d.a)?'dropRow':'subRow',
  onCellValueChanged:p=>{storeGrades();totals();p.api.refreshCells({force:true});p.api.redrawRows()},
  columnDefs:[
- {headerName:'Category / work',colId:'name',flex:2,minWidth:184,editable:true,cellDataType:false,cellRenderer:nameCell,valueGetter:p=>(p.data.a||p.data.r).name,valueSetter:setGrade,cellEditor:'agTextCellEditor',cellEditorParams:{maxLength:100}},
+ {headerName:'Category / work',colId:'name',flex:2,minWidth:218,editable:true,cellDataType:false,cellRenderer:nameCell,valueGetter:p=>(p.data.a||p.data.r).name,valueSetter:setGrade,cellEditor:'agTextCellEditor',cellEditorParams:{maxLength:100}},
  gradeCol('w','Weight',88,cat,d=>d.a?null:d.r.w),
  gradeCol('max','Possible',94,d=>!!d.a,d=>d.a?.max),
  gradeCol('score','Score',85,d=>!!d.a||manual(d),d=>d.a?d.a.got:average(d.r,false).score),
@@ -449,7 +569,7 @@ if(c)$('#del').onclick=()=>{if(confirm('Delete course and all its events?')){db.
 $('form').onsubmit=ev=>{ev.preventDefault();if(snapshot!==area.value+$('#yr').value&&(snapshot||area.value.trim()))return $('#scan').click()
 if(!c){c={id:uid(),color:colors[db.courses.length%colors.length]};db.courses.push(c)}
 c.name=$('#nameField').value;c.demo=false
-if(area.value.trim()){const found=weights(area.value);c.grades=mergeGrades(c.grades,Array.from(document.querySelectorAll('#breakdown input:checked'),el=>found[el.value]));if(ruleIn(area.value))c.replace=true}
+if(area.value.trim()){historyByCourse.delete(c);const found=weights(area.value);c.grades=mergeGrades(c.grades,Array.from(document.querySelectorAll('#breakdown input:checked'),el=>found[el.value]));if(ruleIn(area.value))c.replace=true}
 for(let r of document.querySelectorAll('.review')){let [yes,title,d,t,kind]=r.querySelectorAll('input,select');if(yes.checked&&!db.events.some(e=>String(e.c)==c.id&&e.title===title.value&&e.d===d.value&&e.t===t.value))db.events.push({id:uid(),c:c.id,title:title.value,d:d.value,t:t.value,kind:kind.value})}
 modal.close();tab='Courses';filter=c.id;save()}}
 
@@ -457,7 +577,6 @@ const stamp=e=>new Date(e.d+'T'+e.t).getTime(),past=e=>stamp(e)<Date.now()
 async function alerts(){if(!window.Notification)return alert('This browser does not support alerts here. Use calendar export.');alert('Browser notification permission: '+await Notification.requestPermission())}
 function tick(){
 let now=new Date()
-if($('#clock'))$('#clock').textContent=now.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})
 for(let e of db.events){if(e.done||e.sent||e.demo||past(e)||stamp(e)-Date.now()>60000*(e.lead??30))continue
 let message=course(e).name+' · '+e.title+' at '+time(e.t)
 $('#notice').textContent=message;$('#notice').onclick=()=>$('#notice').textContent=''
@@ -470,10 +589,62 @@ let summary=(course(e).name+' - '+e.title).replace(/[\\;,]/g,'\\$&').replace(/[\
 lines.push('BEGIN:VEVENT','UID:'+e.id+'@daybook.local','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z','DTSTART:'+new Date(stamp(e)).toISOString().replace(/[-:]/g,'').split('.')[0]+'Z','SUMMARY:'+summary,'BEGIN:VALARM','TRIGGER:-PT'+(e.lead??30)+'M','ACTION:DISPLAY','DESCRIPTION:'+summary,'END:VALARM','END:VEVENT')}
 if(lines.length===5)return alert('Add a personal event or import a course first. Samples are excluded.')
 let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.concat('END:VCALENDAR','').join('\r\n')],{type:'text/calendar'}));a.download='Daybook.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+let skyData=null,loadingSky=false,skyError=false
+function skyWidget(){
+ return `<section class=skyPanel aria-label="Local time and Queens weather">
+ <div class=timeFace>
+ <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="var(--pop)" stroke="var(--line)"/>
+ ${Array.from({length:12},(_,i)=>`<path transform="rotate(${i*30} 50 50)" d="M50 8v${i%3?4:8}" stroke="var(--sub)" stroke-width="2.5" stroke-linecap="round"/>`).join('')}
+ <g stroke-linecap="round"><path id=hourArm d="M50 50V28" stroke="var(--ink)" stroke-width="5"/><path id=minArm d="M50 50V18" stroke="var(--ink)" stroke-width="3"/><path id=secArm d="M50 58V13" stroke="var(--accent)" stroke-width="1.6"/></g><circle cx="50" cy="50" r="4" fill="var(--accent)"/></svg>
+ <div><small>LOCAL TIME</small><div id=digital></div><span id=zone></span></div></div>
+ <button id=skyWeather onclick="forecast()" title="Refresh weather" aria-label="Refresh Queens weather"></button></section>`
+}
+let lastMinute=''
+function liveTime(){
+ if(!$('#digital'))return
+ const d=new Date(),s=d.getSeconds(),m=d.getMinutes()+s/60,h=d.getHours()+m/60
+ for(const [id,deg] of [['hourArm',h*30],['minArm',m*6],['secArm',s*6]])$('#'+id).setAttribute('transform','rotate('+deg+' 50 50)')
+ $('#digital').innerHTML=`${d.getHours()%12||12}<span class=blink>:</span>${String(d.getMinutes()).padStart(2,'0')}<small> ${h>=12?'PM':'AM'}</small>`
+ if(!$('#zone').textContent)$('#zone').textContent=Intl.DateTimeFormat().resolvedOptions().timeZone.replaceAll('_',' ').split('/').pop()
+ const minute=d.toDateString()+d.getHours()+':'+d.getMinutes()
+ if(lastMinute!==minute||!$('#skyWeather').children.length){lastMinute=minute;paintSky()}
+}
+function paintSky(){
+ const el=$('#skyWeather')
+ if(!el)return
+ const c=skyData?.current,code=c?.weather_code??-1
+ const night=c?c.is_day===0:(new Date().getHours()<6||new Date().getHours()>18)
+ const kind=code<0?'':code===0?'Clear':code===1?'Mostly clear':code===2?'Partly cloudy':code===3?'Overcast':code<=48?'Fog':code>=95?'Thunderstorms':code>=71&&code<=77||code===85||code===86?'Snow':code<=57?'Drizzle':'Rain'
+ const wet=['Rain','Thunderstorms','Drizzle','Snow'].includes(kind)
+ const cloud=code>=2
+ el.className=night?'night':wet?'rainy':'sunlit'
+ const stars=night?Array.from({length:16},(_,i)=>`<circle class=star cx="${8+i*53%155}" cy="${6+i*17%57}" r="${i%2?1.4:1}" style="animation-delay:-${i*.37}s" fill="#ffeccc"/>`).join(''):''
+ const drops=wet?Array.from({length:13},(_,i)=>`<path class=fall style="animation-delay:-${i*.17}s" d="M${38+i*7} ${58+i*7%25}l${kind==='Snow'?'0 1':'-3 7'}" stroke="white" stroke-linecap="round" stroke-width="${kind==='Snow'?4:1.8}"/>`).join(''):''
+ const draw=`<svg viewBox="0 0 170 120" aria-hidden="true">${stars}
+ <circle cx="98" cy="41" r="34" fill="#fff4bf" opacity=".13"/>
+ ${night?'<path d="M108 18A24 24 0 1 0 121 57A27 27 0 0 1 108 18" fill="#ffe8bb"/>':'<circle class=sunDisk cx="98" cy="41" r="22" fill="#fff0ad"/>'}
+ <path class=drift fill="#fff8ee" opacity="${cloud?'.95':'.45'}" d="M31 66a13 13 0 0 1 4-25a22 22 0 0 1 42 0a13 13 0 0 1 8-1a15 15 0 0 1 1 29H31Z"/>
+ ${cloud?'<path d="M74 74a14 14 0 0 1 12-22a19 19 0 0 1 36 4a12 12 0 1 1 6 22H82Z" fill="#e6e6ee"/>':''}
+ ${drops}<path d="M0 119L53 84L83 102L123 73L170 103V120H0" fill="#615475" opacity=".45"/>
+ <path d="M0 120Q60 90 106 104L170 81V120" fill="#393649" opacity=".65"/>
+ ${[138,151,165].map((x,i)=>`<path d="M-7 0L0-22L7 0H4L10 9H-10L-4 0Z" transform="translate(${x} ${98-i*6})" fill="#393649"/>`).join('')}</svg>`
+ const daily=skyData?.daily
+ el.innerHTML=`<div><small>QUEENS, NY · ↻</small><div class=temp>${c?Math.round(c.temperature_2m)+'°F':'—'} <span>${loadingSky?'Updating…':kind}</span></div><span>${skyError?(c?'Last reading · Retry':'Weather unavailable · Retry'):c?'H '+Math.round(daily.temperature_2m_max[0])+'°  ·  L '+Math.round(daily.temperature_2m_min[0])+'°  ·  '+Math.round(c.wind_speed_10m)+' mph':'Checking weather…'}</span></div>${draw}`
+}
 async function forecast(){
-try{let res=await fetch('https://api.open-meteo.com/v1/forecast?latitude=40.72&longitude=-73.84&current=temperature_2m,weather_code&temperature_unit=fahrenheit',{signal:AbortSignal.timeout(8000)}),{current:c}=await res.json();weather='Queens · '+Math.round(c.temperature_2m)+'°F '+(c.weather_code===0?'Clear':c.weather_code<=3?'Cloudy':c.weather_code<=48?'Fog':c.weather_code<71?'Rain':c.weather_code<=77?'Snow':c.weather_code>=95?'Storms':'Showers')}
-catch{weather='Queens · Weather unavailable ↻'}
-if($('#weather'))$('#weather').textContent=weather}
+ if(loadingSky)return
+ loadingSky=true;paintSky()
+ try{
+ const res=await fetch('https://api.open-meteo.com/v1/forecast?latitude=40.72&longitude=-73.84&current=temperature_2m,weather_code,is_day,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min&timezone=America%2FNew_York&forecast_days=1&temperature_unit=fahrenheit&wind_speed_unit=mph',{signal:AbortSignal.timeout(9000)})
+ const data=await res.json()
+ if(!res.ok||!Number.isFinite(data.current?.temperature_2m)||!data.daily?.temperature_2m_max?.length)throw Error()
+ skyData=data;skyError=false
+ }catch{skyError=true}
+ loadingSky=false;paintSky()
+}
+setInterval(liveTime,1000)
+
+
 render();forecast();setInterval(tick,15000);setInterval(forecast,1800000)
 </script>
 <footer style="text-align:center;padding:16px"><small>Saved in this browser · Local time · Weather by <a href="https://open-meteo.com/">Open-Meteo</a></small></footer></html>
