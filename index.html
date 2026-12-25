@@ -173,7 +173,7 @@ summary{cursor:pointer;font-weight:600;color:var(--accent)}
 @media(max-width:1100px){#skyWeather svg{max-width:39%}.temp span{font-size:12px}.timeFace svg{width:64px}}
 @media(max-width:650px){.skyPanel{grid-template-columns:1fr}.timeFace{padding:12px 6%;justify-content:center;gap:24px}.timeFace svg{width:76px}#skyWeather{min-height:113px;padding:14px 6%}#digital,.temp{font-size:36px}.gradeTools>div{font-size:13px}#book .indent{padding-left:11px}}
 @media(prefers-reduced-motion:reduce){.blink,.drift,.star,.fall,.sunDisk{animation:none}}
-</style><script src="ag-grid-community.min.js"></script>
+[col-id="slash"]{padding-inline:0!important;text-align:center;justify-content:center;pointer-events:none}[col-id="slash"] .ag-header-cell-label{justify-content:center}</style><script src="ag-grid-community.min.js"></script>
 <script>
 function theme(dark){
 document.documentElement.classList.toggle('dark',dark)
@@ -512,8 +512,9 @@ function setupGrades(){
  columnDefs:[
  {headerName:'Category / work',colId:'name',flex:2,minWidth:218,editable:true,cellDataType:false,cellRenderer:nameCell,valueGetter:p=>(p.data.a||p.data.r).name,valueSetter:setGrade,cellEditor:'agTextCellEditor',cellEditorParams:{maxLength:100}},
  gradeCol('w','Weight',88,cat,d=>d.a?null:d.r.w),
- gradeCol('max','Possible',94,d=>!!d.a,d=>d.a?.max),
  gradeCol('score','Score',85,d=>!!d.a||manual(d),d=>d.a?d.a.got:average(d.r,false).score),
+ {colId:'slash',headerName:'/',width:26,minWidth:26,maxWidth:26,resizable:false,suppressNavigable:true,valueGetter:p=>p.data.a?'/':''},
+ gradeCol('max','Out of',94,d=>!!d.a,d=>d.a?.max),
  gradeCol('guess','Forecast',96,d=>!d.a||d.a.got==='',d=>d.a?d.a.got===''?d.a.plan:null:d.r.guess),
  gradeCol('drop','Drop',72,cat,d=>d.a?null:d.r.drop||0),
  {headerName:'Edit',colId:'actions',width:82,resizable:false,cellRenderer:actionsCell,pinned:innerWidth>600?'right':null}
