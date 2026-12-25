@@ -173,7 +173,13 @@ summary{cursor:pointer;font-weight:600;color:var(--accent)}
 @media(max-width:1100px){#skyWeather svg{max-width:39%}.temp span{font-size:12px}.timeFace svg{width:64px}}
 @media(max-width:650px){.skyPanel{grid-template-columns:1fr}.timeFace{padding:12px 6%;justify-content:center;gap:24px}.timeFace svg{width:76px}#skyWeather{min-height:113px;padding:14px 6%}#digital,.temp{font-size:36px}.gradeTools>div{font-size:13px}#book .indent{padding-left:11px}}
 @media(prefers-reduced-motion:reduce){.blink,.drift,.star,.fall,.sunDisk{animation:none}}
-[col-id="slash"]{padding-inline:0!important;text-align:center;justify-content:center;pointer-events:none}[col-id="slash"] .ag-header-cell-label{justify-content:center}</style><script src="ag-grid-community.min.js"></script>
+[col-id="slash"]{padding-inline:0!important;text-align:center;justify-content:center;pointer-events:none}[col-id="slash"] .ag-header-cell-label{justify-content:center}
+.loadbox{display:grid;grid-template-columns:1.25fr 1fr;gap:24px;margin:0 0 16px;padding:22px;background:var(--paper);border:1px solid var(--line);border-radius:22px}
+.loadbox>div{min-width:0}.loadbox h2{margin:0;font:23px Georgia,serif}.loadbox button{margin:0;padding:6px;min-width:0}.loadhead,.loadkey{display:flex;align-items:center;gap:5px}.loadhead h2{margin-right:auto}.loadhead button{color:var(--accent);font-size:14px}.loadgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:14px 0;text-align:center}.loadgrid small{font-size:11px;padding-bottom:4px}.loadgrid button,.loadkey i{background:color-mix(in srgb,var(--accent) 7%,transparent);border:0;border-radius:9px;color:var(--ink);font:500 13px/1.3 'Segoe UI',sans-serif;height:34px;width:100%}.loadbox .lv1{background:#f9dac3;color:#532915}.loadbox .lv2{background:#efa577;color:#482414}.loadbox .lv3{background:#b75534;color:white}.loadbox .lv4{background:#782f25;color:white}.loadgrid button:is(:hover,[aria-pressed=true]){outline:2px solid var(--accent);outline-offset:1px}.loadgrid [aria-current=date]{text-decoration:underline;text-underline-offset:3px;font-weight:bold}.loadkey{font-size:12px;color:var(--sub);gap:6px}.loadkey i{width:13px;height:13px;border-radius:4px}.loadkey span{margin-right:auto}.loadinfo{border-left:1px solid var(--line);padding-left:20px;overflow-wrap:anywhere}.loadinfo>small{display:block;letter-spacing:1.6px;text-transform:uppercase;font-size:10px;color:var(--accent);margin:6px 0 11px}.loadinfo .item{text-align:left}.loadinfo .time{font-size:12px}.loadlist{max-height:214px;overflow:auto;margin:12px 0}.loadinfo .link{color:var(--accent)}
+.courseDock{position:fixed;left:calc(30vw - 75px);top:50%;transform:translateY(-45%);display:flex;flex-direction:column;gap:10px;padding:10px;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:32px;box-shadow:0 10px 32px #24140c22;max-height:70vh;overflow:auto;scrollbar-width:thin}.courseDock button{position:relative;width:44px;height:44px;flex:none;padding:0;margin:0;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--tint) 18%,var(--pop));border:1px solid color-mix(in srgb,var(--tint) 55%,transparent);font-weight:600;font-size:13px}.courseDock button:hover{background:var(--pop);border-color:var(--accent)}.courseDock sup{position:absolute;right:-4px;top:-3px;background:var(--ink);color:var(--bg);border-radius:20px;padding:2px 5px;font:600 10px/1.3 'Segoe UI'}
+@media(max-width:1100px){.loadbox{grid-template-columns:1fr;gap:16px}.loadinfo{border:0;border-top:1px solid var(--line);padding:12px 0 0}}
+@media(max-width:850px){.courseDock{position:static;transform:none;flex-direction:row;margin-bottom:14px;width:fit-content;max-width:100%;padding:8px}.courseDock button{width:36px;height:36px}.loadbox{padding:14px}.loadgrid{gap:4px}}
+</style><script src="ag-grid-community.min.js"></script>
 <script>
 function theme(dark){
 document.documentElement.classList.toggle('dark',dark)
@@ -196,13 +202,42 @@ function go(t,c=null){tab=t;filter=c;day=today();render()}
 function rows(list,dates=false){return list.map(e=>`<div class=row style="--c:${course(e).color}">${dates?`<div class=date><small>${fmt(e.d,{month:'short'}).toUpperCase()}</small>${date(e.d).getDate()}</div>`:`<span class=time>${time(e.t)}</span><span class=bar></span>`}<button class="item ${e.done?'done':''}" onclick="edit('${e.id}')">${esc(e.title)}<small>${dot(course(e))} ${esc(course(e).name)} · ${dates?time(e.t):e.kind}</small></button>${e.kind==='Class'?'':`<input aria-label="Complete task" type=checkbox ${e.done?'checked':''} onchange="toggle('${e.id}')">`}</div>`).join('')||'<p class=muted>Nothing scheduled here yet.</p>'}
 function toggle(id){let e=db.events.find(e=>e.id==id);e.done=!e.done;save()}
 function move(n){day=add(day,n);render()}
+
+let loadDate=today()
+function courseDock(list){
+ const links=db.courses.map((c,i)=>{
+ const n=list.filter(e=>e.kind==='Assignment'&&!e.done&&String(e.c)===String(c.id)).length
+ const label=esc(c.name+' — '+n+' open assignment'+(n===1?'':'s'))
+ const initials=c.name.trim().split(/\s+/).slice(0,2).map(s=>s[0]).join('').toUpperCase()
+ return '<button style="--tint:'+(/^#[a-f0-9]{6}$/i.test(c.color)?c.color:'#ba8464')+'" aria-label="'+label+'" title="'+label+'" onclick="go(&quot;Courses&quot;,db.courses['+i+'].id)">'+esc(initials||'•')+(n?'<sup>'+n+'</sup>':'')+'</button>'
+ }).join('')
+ return links?'<nav class="courseDock" aria-label="Course shortcuts">'+links+'</nav>':''
+}
+function chooseLoad(d){loadDate=d;$('#workload').innerHTML=loadView();$('#workload [aria-pressed=true]')?.focus({preventScroll:true})}
+function shiftLoad(n){let x=date(loadDate);x.setDate(1);x.setMonth(x.getMonth()+n);chooseLoad(key(x))}
+function loadView(){
+ const first=loadDate.slice(0,8)+'01',x=date(first),offset=(x.getDay()+6)%7
+ const count=new Date(x.getFullYear(),x.getMonth()+1,0).getDate(),groups=new Map()
+ for(const e of db.events)if(e.kind==='Assignment'&&e.d?.slice(0,7)===first.slice(0,7)){
+ if(!groups.has(e.d))groups.set(e.d,[])
+ groups.get(e.d).push(e)
+ }
+ let cells=['Mo','Tu','We','Th','Fr','Sa','Su'].map(s=>'<small>'+s+'</small>').join('')+'<span></span>'.repeat(offset),total=0
+ for(let i=1;i<=count;i++){
+ const d=add(first,i-1),n=groups.get(d)?.length||0;total+=n
+ const label=fmt(d,{month:'long',day:'numeric'})+' — '+n+' assignment'+(n===1?'':'s')
+ cells+='<button class="lv'+Math.min(4,n)+'" aria-label="'+label+'" title="'+label+'" aria-pressed="'+(d===loadDate)+'" '+(d===today()?'aria-current="date"':'')+' onclick="chooseLoad(this.value)" value="'+d+'">'+i+'</button>'
+ }
+ const chosen=(groups.get(loadDate)||[]).sort((a,b)=>a.t.localeCompare(b.t))
+ return '<div><div class="loadhead"><h2>'+fmt(first,{month:'long',year:'numeric'})+'</h2><button aria-label="Previous month" onclick="shiftLoad(-1)">‹</button><button onclick="chooseLoad(today())">Today</button><button aria-label="Next month" onclick="shiftLoad(1)">›</button></div><div class="loadgrid">'+cells+'</div><div class="loadkey"><span>'+total+' assignment'+(total===1?'':'s')+'</span>'+[0,1,2,3,4].map(n=>'<i class="lv'+n+'"></i>'+n).join('')+'+</div></div><div class="loadinfo" aria-live="polite"><small>Assignment calendar</small><h2>'+fmt(loadDate,{weekday:'short',month:'short',day:'numeric'})+'</h2><div class="loadlist">'+(chosen.length?rows(chosen):'<p class="muted">No assignments due.</p>')+'</div><button class="link" onclick="edit(undefined,loadDate)">+ Add assignment</button></div>'
+}
 function render(){bulk=false;picked.clear();if(gridApi){gridApi.stopEditing();gridApi.destroy();gridApi=null}
 let list=db.events.filter(e=>filter===null||String(e.c)==filter).sort((a,b)=>(a.d+a.t).localeCompare(b.d+b.t)),tasks=list.filter(e=>e.kind!='Class'&&!e.done),start=add(day,-((date(day).getDay()+6)%7)),current=list.filter(e=>e.d===day)
 $('#nav').innerHTML=`<strong><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="38" height="38"><rect width="44" height="44" rx="14" fill="#efb598"/><path fill="#292324" d="M25 7a15 15 0 1 0 12 20A14 14 0 0 1 25 7Z M31 8Q32 15 38 16Q32 17 31 24Q30 17 24 16Q30 15 31 8"/></svg>Daybook</strong>`+['Overview','Schedule','Reminders','Courses','Grades'].map((t,i)=>`<button class="${tab===t?'active':''}" onclick="go('${t}')">${icon(i)}${t}</button>`).join('')
 $('#nav').insertAdjacentHTML('beforeend','<button id="mode" role="switch" aria-label="Dark mode" aria-checked="'+document.documentElement.classList.contains('dark')+'" onclick="theme(!document.documentElement.classList.contains(\'dark\'))">☀ <span></span> ☾</button>')
 let schedule=`<section><div class=flex><h2>${fmt(day,{month:'long',year:'numeric'})}</h2><div><button aria-label="Previous week" onclick="move(-7)">❮</button><button onclick="day=today();render()">Today</button><button aria-label="Next week" onclick="move(7)">❯</button></div></div><div class=week>${Array.from({length:7},(_,i)=>{let d=add(start,i);return `<button class="${day===d?'chosen':''}" onclick="day='${d}';render()"><small>${fmt(d,{weekday:'short'})}</small>${date(d).getDate()}<div>${list.filter(e=>e.d===d).slice(0,3).map(e=>dot(course(e))).join('')}</div></button>`}).join('')}</div><div class=flex><h2>${day===today()?"Today’s schedule":fmt(day,{weekday:'long',day:'numeric',month:'short'})}</h2><button class=link onclick="edit()">＋ Add</button></div>${rows(current)}</section>`
 $('#page').innerHTML=`<header><h1>${tab}</h1><div><button class=outline onclick="importer()">${icon(4)} Import syllabus</button> <button class=primary onclick="edit()">＋ Add event</button></div></header>`+
-(tab==='Overview'?`<div class=hero><b>${fmt(today(),{weekday:'long',month:'long',day:'numeric'})}</b><h2>Good ${new Date().getHours()<12?'morning':new Date().getHours()<18?'afternoon':'evening'}!</h2><p>You have ${list.filter(e=>e.d===today()&&e.kind==='Class').length} classes and ${tasks.filter(e=>e.d===today()).length} task${tasks.filter(e=>e.d===today()).length===1?'':'s'} due today.</p></div>${skyWidget()}${widgets(list)}<div class=grid>${schedule}<section><div class=flex><h2>Deadlines</h2><button class=link onclick="go('Reminders')">View all →</button></div>${rows(tasks.slice(0,5),true)}</section></div>`:
+(tab==='Overview'?`<div class=hero><b>${fmt(today(),{weekday:'long',month:'long',day:'numeric'})}</b><h2>Good ${new Date().getHours()<12?'morning':new Date().getHours()<18?'afternoon':'evening'}!</h2><p>You have ${list.filter(e=>e.d===today()&&e.kind==='Class').length} classes and ${tasks.filter(e=>e.d===today()).length} task${tasks.filter(e=>e.d===today()).length===1?'':'s'} due today.</p></div>${courseDock(list)}${skyWidget()}<section id="workload" class="loadbox" aria-label="Assignment calendar">${loadView()}</section>${widgets(list)}<div class=grid>${schedule}<section><div class=flex><h2>Deadlines</h2><button class=link onclick="go('Reminders')">View all →</button></div>${rows(tasks.slice(0,5),true)}</section></div>`:
 tab==='Grades'?gradePage():tab==='Schedule'?`<label>Jump to date<input type=date value="${day}" onchange="if(this.value){day=this.value;render()}"></label>${schedule}<section><h2>From ${fmt(day,{month:'short',day:'numeric'})} onward</h2>${rows(list.filter(e=>e.d>=day),true)}</section>`:
 tab==='Reminders'?`<p class=muted>Browser alerts run while Daybook is open. For iPhone reminders, export your calendar and open the .ics attachment in Apple Mail. Verify alerts in Calendar. This is a one-time import excluding samples and completed events.</p><button class=outline onclick="alerts()">Enable browser alerts</button> <button class=primary onclick="calendar()">Export to Apple Calendar (.ics)</button><p style="height:18px"></p><section><h2>Overdue</h2>${rows(tasks.filter(past),true)}<h2>Upcoming</h2>${rows(tasks.filter(e=>!past(e)),true)}<h2>Completed</h2>${rows(list.filter(e=>e.done),true)}</section>`:
 `<p class=muted><button onclick="go('Courses')">All courses</button> · <button onclick="importer()">Add course</button></p>${db.courses.filter(c=>filter===null||c.id==filter).map(c=>`<section><div class=flex><h2>${dot(c)} ${esc(c.name)}</h2><button onclick="importer('${c.id}')">Edit / import</button></div>${gradeBar(c)}${rows(list.filter(e=>String(e.c)==c.id),true)}</section>`).join('')}`)+
@@ -210,13 +245,13 @@ tab==='Reminders'?`<p class=muted>Browser alerts run while Daybook is open. For 
 setupGrades();liveTime();drawGif();updateClock();tick()}
 function clearDemo(){if(confirm('Remove sample courses and their events?')){db.events=db.events.filter(e=>!e.demo);db.courses=db.courses.filter(c=>!c.demo);filter=null;save()}}
 function show(title,body){$('#modal').innerHTML='<div class=flex><h2>'+title+'</h2><button onclick="modal.close()" aria-label="Close">✕</button></div>'+body;$('#modal').showModal()}
-function edit(id){
-let e=db.events.find(x=>x.id==id)||{title:'',d:day,t:'12:00',kind:'Assignment',c:filter??''}
+function edit(id,initialDate=day){
+let e=db.events.find(x=>x.id==id)||{title:'',d:initialDate,t:'12:00',kind:'Assignment',c:filter??''}
 show(id?'Edit event':'Add event',`<form><label>Title<input required name=title value="${esc(e.title)}"></label><label>Course<select name=c><option value="">Personal</option>${db.courses.map(c=>`<option value="${c.id}" ${String(e.c)==c.id&&e.c!==''?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label><label>Type<select name=kind>${['Class','Assignment','Exam','Reminder'].map(k=>`<option ${k===e.kind?'selected':''}>${k}</option>`).join('')}</select></label><div class=flex><label>Date<input name=d required type=date value="${e.d}"></label><label>Local time<input name=t required type=time value="${e.t}"></label></div><label>Alert before event (minutes)<input type=number min=0 name=lead required value="${e.lead??30}"></label>${id?'<button type=button class=danger id=remove>Delete event</button>':'<label>Repeat weekly until (optional)<input type=date name=end></label>'}<button class=primary>Save event</button></form>`)
 if(id)$('#remove').onclick=()=>{db.events=db.events.filter(x=>x!==e);modal.close();save()}
 $('form').onsubmit=ev=>{ev.preventDefault();let data=Object.fromEntries(new FormData(ev.target));if(data.end&&(data.end<data.d||data.end>add(data.d,730)))return alert('Choose an end date within two years of the start.')
 if(id)Object.assign(e,data,{sent:false,demo:false});else for(let d=data.d;d<= (data.end||data.d);d=add(d,7))db.events.push({...data,d,id:uid()})
-day=data.d;modal.close();save()}}
+day=data.d;if(data.kind==='Assignment')loadDate=day;modal.close();save()}}
 
 function parse(text,year){
 let result=[]
