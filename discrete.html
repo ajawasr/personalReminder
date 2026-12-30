@@ -27,6 +27,35 @@ nav p{margin:10px}
 select{display:none}
 .links{justify-content:flex-start}
 @media(max-width:760px){main{display:block}nav button{display:none}select{display:block;width:100%}nav{margin-bottom:16px}body{padding:14px}}
+@font-face{font-family:STIX;src:url("STIXTwoMath-Regular.ttf") format("truetype");font-display:swap}
+body{--math:#135b58;--wash:#e5f3ef;--soft:#f6ede6}
+body.dark{--math:#a0e6d6;--wash:#203c39;--soft:#403733}
+h1,h2,.lecture>summary,.rule div{font-family:STIX,"Cambria Math",serif}
+h2{font-size:clamp(32px,4vw,43px);margin-bottom:20px}
+.video,.exercise,aside,.rule{padding:18px 22px;border-radius:15px}
+.video{background:var(--soft);margin:0 0 28px}
+.video h3{margin:4px 0 12px;font-size:19px;line-height:1.35}
+.video p{margin:0 0 14px}
+#play{background:var(--accent);color:var(--paper);font-weight:650}
+.lecture{font:18px/1.72 "Segoe UI",STIX,sans-serif;overflow-wrap:anywhere;margin-top:26px;padding-top:20px}
+.lecture>summary{display:flex;align-items:center;flex-wrap:wrap;gap:10px;color:inherit;font-size:clamp(24px,3vw,30px);line-height:1.25;font-weight:400}
+.lecture>summary small{background:var(--soft);padding:7px 10px;border-radius:7px}
+.lecture>summary::after{content:"+";margin-left:auto;color:var(--accent)}
+.lecture[open]>summary::after{content:"−"}
+.rule{background:var(--wash);color:var(--math);margin:14px 0}
+.rule b,aside b{font:700 14px system-ui;letter-spacing:.4px}
+.rule div{font-size:clamp(22px,2.65vw,29px);line-height:1.45;margin-top:5px;white-space:pre-wrap}
+.rule sup{font-size:.64em}
+aside{background:var(--soft)}
+aside b{color:var(--accent)}
+.exercise{border:1px solid var(--line);margin-top:12px}
+.exercise p{margin:0;font-weight:550}
+.exercise p b{display:inline-block;text-align:center;width:28px;line-height:28px;border-radius:50%;background:var(--wash);color:var(--math);margin-right:5px;font-size:15px}
+.exercise details{margin:6px 0 0;border:0;padding:0}
+.exercise summary,footer{font:600 15px/1.5 system-ui}
+.exercise details div{padding-top:8px;border-top:1px solid var(--line)}
+@media(min-width:761px){nav{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}}
+@media(max-width:760px){.lecture{font-size:17px}.rule,.exercise,aside,.video{padding:14px}.lecture>summary small{width:fit-content}.lecture>summary{display:block}.lecture>summary small{display:block;margin-bottom:10px}.lecture>summary::after{padding-left:8px}}
 </style>
 <body>
 <header><b>☽　Daybook</b><a href="index.html#courses">← Courses</a></header>
@@ -40,17 +69,44 @@ select{display:none}
 <script>
 if(localStorage.daybookTheme!=='light') document.body.className='dark'
 const units=[
-[1,'Propositional logic','itrXYg41-V0'],
-[2,'Validity & inference','MC9ofI5TAa4'],
-[5,'Quantifiers','7HvCgm4vBv4'],
-[9,'Number theory','uBI6ZHyFq_Y'],
-[11,'Proof strategies','b-kFWP9a2tw'],
-[13,'Sequences & sums','-_myO_Lmdbw'],
-[14,'Induction','KW5k7ZsQmwo'],
-[16,'Strong induction','abVTcx3CBgs'],
-[17,'Sets & operations','4TlCToZZ5gA'],
-[20,'Functions','bZred_Ksz2k'],
-[24,'Pigeonhole principle','2-mxYrCNX60']
+[1,'Propositional logic',"JQBRzsPhw2w","Logic gates and truth tables"],
+[2,'Validity & inference',"TCBu8PD4Lls","Conditionals and contrapositives"],
+[5,'Quantifiers',"KyOQhC8ctxc","Domain and range","Identify the allowed inputs before deciding whether a claim holds for every input."],
+[9,'Number theory',"gMDfjRivZys","Greatest common factors by prime factorization"],
+[11,'Proof strategies',"hNk2xr4MUS8","Rational and irrational numbers","Review what counts as a fraction before proving that √2 is irrational."],
+[13,'Sequences & sums',"zRKZ0-kOUZM","Geometric sequences and series"],
+[14,'Induction',"tHNVX3e9zd0","Mathematical induction practice"],
+[16,'Strong induction',"8J7Bft3BN0g","Induction and divisibility","Review the inductive step. Then compare using one previous case with using all earlier cases."],
+[17,'Sets & operations',"xZELQc11ACY","Intersections, unions and Venn diagrams"],
+[20,'Functions',"6u9Qh1Vi_Qw","One-to-one functions and the horizontal line test"],
+[24,'Pigeonhole principle',"3lmEqp8VhAU","The fundamental counting principle","Practice counting possible categories before asking when two objects must share one."]
+]
+const rules=[
+'De Morgan’s law|¬(p ∧ q) ≡ ¬p ∨ ¬q',
+'Implication|(p → q) ≡ (¬p ∨ q)',
+'Counterexample test|All premises true + conclusion false ⇒ invalid',
+'Modus ponens|p → q,   p   ∴   q',
+'Universal and existential|∀ means “for every”   ·   ∃ means “there exists”',
+'Every A is B|∀x (A(x) → B(x))',
+'Negating a universal|¬∀x P(x) ≡ ∃x ¬P(x)',
+'The witness can depend on x|∀x ∈ ℤ  ∃y ∈ ℤ  (y > x)',
+'Divisibility|a ∣ b ⇔ ∃k ∈ ℤ  (b = ak)',
+'Division algorithm|n = dq + r,   0 ≤ r < d',
+'Contrapositive|(p → q) ≡ (¬q → ¬p)',
+'Contradiction|If ¬P leads to a contradiction, P holds.',
+'Arithmetic sum|Sₙ = n(a₁ + aₙ) / 2',
+'Inductive step|P(k) ⇒ P(k + 1)',
+'Isolate the previous term|4ᵏ⁺¹ − 1 = 4(4ᵏ − 1) + 3',
+'Strong inductive step|P(1) ∧ ⋯ ∧ P(k) ⇒ P(k + 1)',
+'Power set size|∣𝒫(A)∣ = 2<sup>∣A∣</sup>',
+'Inclusion–exclusion|∣A ∪ B∣ = ∣A∣ + ∣B∣ − ∣A ∩ B∣',
+'Complement of an intersection|(A ∩ B)ᶜ = Aᶜ ∪ Bᶜ',
+'Finite Cartesian product|∣A × B∣ = ∣A∣ · ∣B∣',
+'Injectivity|f(a) = f(b) ⇒ a = b',
+'Composition|(g ∘ f)(x) = g(f(x))',
+'Preimage|f⁻¹(T) = { x ∈ A ∣ f(x) ∈ T }',
+'Minimum objects to force r in one of k boxes|N = k(r − 1) + 1',
+'Same remainder modulo m|a ≡ b (mod m) ⇔ m ∣ (a − b)'
 ]
 const lessons=`
 Truth tables|A proposition has a definite truth value. For n variables write all 2ⁿ assignments. Evaluate parentheses first, then negation ¬, conjunction ∧ and inclusive disjunction ∨. Equivalent formulas agree in every row.|For p,q in order TT, TF, FT, FF, p ∧ q gives TFFF. Negating gives FTTT, exactly the column for ¬p ∨ ¬q.|How many rows for three variables?|Eight. Each variable doubles the number of assignments.|Negate “I read or I write.”|I neither read nor write. De Morgan’s law changes ∨ to ∧ and negates both parts.
@@ -93,9 +149,11 @@ function progress(){
 }
 function lesson(n){
  const [title,notes,example,q,a,q2,a2]=lessons[n-1]
- return `<details open><summary>Lecture ${n} · ${title}</summary>
+ const [label,formula]=rules[n-1].split('|')
+ return `<details open class="lecture"><summary><small>LECTURE ${String(n).padStart(2,'0')}</small> ${title}</summary>
+ <div class="rule"><b>${label}</b><div>${formula}</div></div>
  <p>${notes}</p><aside><b>Worked example</b><br>${example}</aside>
- ${[[q,a],[q2,a2]].map(([prompt,answer],i)=>`<p><b>${i+1}.</b> ${prompt}</p><details><summary>Show solution ${i+1}</summary>${answer}</details>`).join('')}
+ ${[[q,a],[q2,a2]].map(([prompt,answer],i)=>`<div class="exercise"><p><b>${i+1}</b> ${prompt}</p><details><summary>Show solution ${i+1}</summary><div>${answer}</div></details></div>`).join('')}
  <footer>${pdf(n+'. '+files[n-1],'Notes PDF · '+n)}<label><input type="checkbox" data-id="${n}" ${reviewed.has(n)?'checked':''}> Reviewed</label></footer></details>`
 }
 $('article').onchange=e=>{
@@ -105,16 +163,18 @@ $('article').onchange=e=>{
  progress()
 }
 function showUnit(i,move=true){
- const [start,title,id]=units[i]
+ const [start,title,id,video,bridge]=units[i]
  const end=(units[i+1]?.[0]||26)-1
  $('#menu').innerHTML=units.map(([,name],j)=>`<button ${i===j?'aria-current="step"':''} onclick="showUnit(${j})">${j+1}. ${name}</button>`).join('')+
  '<select aria-label="Choose unit" onchange="showUnit(+this.value)">'+units.map(([,name],j)=>`<option value="${j}" ${i===j?'selected':''}>${j+1}. ${name}</option>`).join('')+'</select>'
  $('article').innerHTML=`<small>UNIT ${i+1} OF 11</small><h2 tabindex="-1">${title}</h2>
- <div class="links"><button id="play">▶ Watch lesson</button><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${id}">YouTube ↗</a></div>
+ <div class="video"><small>THE ORGANIC CHEMISTRY TUTOR</small><h3>${video}</h3>
+ ${bridge?'<p><b>Background lesson</b> · '+bridge+'</p>':''}
+ <div class="links"><button id="play">▶ Watch here</button><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${id}">YouTube ↗</a></div></div>
  ${Array.from({length:end-start+1},(_,j)=>lesson(start+j)).join('')}
  <footer>${i?'<button onclick="showUnit('+(i-1)+')">← Previous</button>':''}
  ${i<10?'<button class="next" onclick="showUnit('+(i+1)+')">Next unit →</button>':'<a href="#exams">Exam review ↓</a>'}</footer>`
- $('#play').onclick=()=>$('#play').outerHTML=`<iframe title="${title}" allowfullscreen src="https://www.youtube-nocookie.com/embed/${id}"></iframe>`
+ $('#play').onclick=()=>$('#play').outerHTML=`<iframe title="${video}" allowfullscreen src="https://www.youtube-nocookie.com/embed/${id}"></iframe>`
  localStorage.dmUnit=i
  if(move){$('main').scrollIntoView();$('article h2').focus({preventScroll:true})}
 }
