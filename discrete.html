@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Discrete Math · Daybook</title>
+<style>
+*{box-sizing:border-box}
+body{--paper:#fffaf6;--accent:#91432b;--line:#dfcec3;background:#f6efe8;color:#312723;margin:auto;max-width:1120px;padding:24px;font:16px/1.6 "Segoe UI",sans-serif}
+body.dark{--paper:#302f2e;--accent:#f2b697;--line:#534943;color:#fff6ef;background:#242424}
+header,footer,.links{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+a,summary{color:var(--accent);text-underline-offset:4px}
+small{font:bold 12px system-ui;letter-spacing:1.6px;color:var(--accent)}
+h1,h2{font:normal clamp(32px,5vw,54px)/1.1 Georgia;margin:12px 0}
+h2{font-size:32px}
+main{display:grid;grid-template-columns:270px 1fr;gap:22px;align-items:start}
+article,nav,section{border:1px solid var(--line);border-radius:20px;background:var(--paper);padding:clamp(18px,3vw,34px);min-width:0}
+nav{padding:12px}
+button,select{font:inherit;color:inherit;cursor:pointer;padding:10px 14px;border:1px solid var(--line);background:var(--paper);border-radius:12px}
+nav button{display:block;text-align:left;width:100%;border:none;font-size:15px}
+button:hover,button[aria-current],.next{background:var(--accent);color:var(--paper)}
+summary{cursor:pointer;font-weight:600;padding:8px 0}
+details,footer{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+section{margin:24px 0}
+aside{border-left:3px solid var(--accent);padding:12px 18px;background:color-mix(in srgb,var(--accent) 7%,transparent);margin:18px 0}
+iframe{width:100%;aspect-ratio:16/9;border:none;border-radius:12px}
+progress,input{accent-color:var(--accent);vertical-align:middle}
+progress{width:100%}
+nav p{margin:10px}
+select{display:none}
+.links{justify-content:flex-start}
+@media(max-width:760px){main{display:block}nav button{display:none}select{display:block;width:100%}nav{margin-bottom:16px}body{padding:14px}}
+</style>
+<body>
+<header><b>☽　Daybook</b><a href="index.html#courses">← Courses</a></header>
+<section><small>MATH-UA 120　 /　 STUDY GUIDE</small><h1>Discrete Mathematics</h1>
+<div>25 lectures　 ·　 11 video lessons　 ·　 50 practice questions</div></section>
+<main><nav aria-label="Study units"><p id="score" aria-live="polite"></p><progress max="25" value="0" aria-label="Lectures reviewed"></progress><div id="menu"></div></nav>
+<article></article></main>
+<section><small>EXAM REVIEW</small><h2>Test yourself</h2>Try the sample final without notes. For each missed problem, identify the definition or proof step you needed and redo it before checking the solution.
+<div id="exams" class="links"></div><details><summary>Homework solutions & reference sheets</summary><div class="links" id="extra"></div></details>
+<p>Lecture files and exam materials from <a href="https://github.com/chuanyangjin/NYU-Course-Notes-and-Resources/tree/main/MATH-UA%20120%20Discrete%20Mathematics">Chuanyang Jin’s NYU course collection</a>. Videos open on YouTube or play here on demand.</p></section>
+<script>
+if(localStorage.daybookTheme!=='light') document.body.className='dark'
+const units=[
+[1,'Propositional logic','itrXYg41-V0'],
+[2,'Validity & inference','MC9ofI5TAa4'],
+[5,'Quantifiers','7HvCgm4vBv4'],
+[9,'Number theory','uBI6ZHyFq_Y'],
+[11,'Proof strategies','b-kFWP9a2tw'],
+[13,'Sequences & sums','-_myO_Lmdbw'],
+[14,'Induction','KW5k7ZsQmwo'],
+[16,'Strong induction','abVTcx3CBgs'],
+[17,'Sets & operations','4TlCToZZ5gA'],
+[20,'Functions','bZred_Ksz2k'],
+[24,'Pigeonhole principle','2-mxYrCNX60']
+]
+const lessons=`
+Truth tables|A proposition has a definite truth value. For n variables write all 2ⁿ assignments. Evaluate parentheses first, then negation ¬, conjunction ∧ and inclusive disjunction ∨. Equivalent formulas agree in every row.|For p,q in order TT, TF, FT, FF, p ∧ q gives TFFF. Negating gives FTTT, exactly the column for ¬p ∨ ¬q.|How many rows for three variables?|Eight. Each variable doubles the number of assignments.|Negate “I read or I write.”|I neither read nor write. De Morgan’s law changes ∨ to ∧ and negates both parts.
+Conditionals|p → q means ¬p ∨ q. Only a true premise with a false conclusion breaks the promise. In “p only if q”, q is necessary and p is sufficient. A biconditional requires both directions.|Divisibility by 4 implies evenness. The converse fails at 6. The contrapositive holds because an odd integer cannot be divisible by 4.|When is p ↔ q true?|When both values agree, TT or FF.|Negate p → q.|p ∧ ¬q describes its single failing row.
+Testing validity|An argument is valid when every assignment making all premises true also makes the conclusion true. To find a counterexample, set the conclusion false first and solve for the premises.|From p → q and q, inferring p fails. Take p false and q true. Both premises survive.|Does p → q together with ¬q force ¬p?|Yes. A true p would force q, contradicting ¬q. This is modus tollens.|Does ¬p imply ¬q given p → q?|No. The assignment p false, q true still works.
+Inference chains|Modus ponens uses p and p → q to give q. A chain p → q → r, understood as two separate implications, gives p → r. With p ∨ q and ¬p, eliminate p to obtain q.|Given a ∨ b, ¬b and a → c, first infer a, then use modus ponens to get c.|Given p → q, q → r and ¬r, derive ¬p.|Use modus tollens twice, first obtaining ¬q, then ¬p.|Can inconsistent premises yield a valid argument?|Yes. No row satisfies every premise, so there is no counterexample. Soundness also requires true premises.
+Predicates & domains|A predicate P(x) becomes a statement once x is assigned or bound. ∀ requires every domain element to pass. ∃ needs one witness. Always write the domain first.|∃x (x² = 2) is true over the reals with witness √2. Over the integers, absolute values up to 1 give squares at most 1 and larger ones give at least 4.|Is ∀x (x² ≥ x) true over the reals?|No. At x = 1/2 the square is 1/4.|Give a witness for ∃n ∈ ℤ (3n + 1 = 10).|n = 3 gives 9 + 1 = 10.
+Translating statements|Translate “every A is B” as ∀x (A(x) → B(x)). Translate “some A is B” as ∃x (A(x) ∧ B(x)). An existential implication can accidentally select something outside A.|“Some student reads” needs a person who is both a student and a reader. A nonstudent would satisfy Student → Reads automatically.|Translate “no cats swim.”|∀x (Cat(x) → ¬Swims(x)), equivalently ¬∃x (Cat(x) ∧ Swims(x)).|If there are no cats, is “all cats swim” true?|Yes, vacuously. No cat can violate the condition.
+Negating quantifiers|Move ¬ inward one binder at a time. ¬∀ becomes ∃¬ and ¬∃ becomes ∀¬. Keep the domain fixed and negate the final predicate exactly.|The negation of “every team has a winner” is “some team has no winner.” Only one team needs to fail.|Negate ∃x ∀y (x ≤ y).|∀x ∃y (x > y). Each candidate has a smaller rival.|Negate “all primes are odd” and prove the negation.|Some prime is even. The witness 2 has exactly two positive divisors.
+Order & uniqueness|In ∀x ∃y, y may depend on x. In ∃y ∀x, one y must work everywhere. To prove unique existence, construct a witness, then show every solution equals it.|Over ℤ, ∀x ∃y (y > x) uses y = x + 1. Reversing the binders fails since choosing x = y defeats any fixed y.|Is ∃y ∀x (xy = 0) true over ℝ?|Yes. Pick y = 0 before considering x.|Does x² = 9 have a unique integer solution?|No. Both 3 and −3 square to 9.
+Divisibility & parity|a ∣ b means b = ak for some integer k. Even numbers are 2k and odd numbers are 2k + 1. Use different variables for independent integers and finish by identifying an integer factor.|For odd 2r + 1 and 2s + 1, their sum is 2(r + s + 1), hence even.|Prove a ∣ b and a ∣ c imply a ∣ (3b − c).|Write b = ar and c = as. Then 3b − c = a(3r − s), an integer multiple.|Does 6 divide −42?|Yes. The multiplier is −7.
+Remainders & primes|For positive d, division gives n = dq + r with 0 ≤ r < d. Congruence modulo d means equal remainders, or d ∣ (a − b). A prime has precisely two positive divisors. Repeated division with remainder finds the greatest common divisor.|gcd(30,18) = gcd(18,12) = gcd(12,6) = 6. At each step the common divisors also divide the remainder.|What is −17 mod 5?|3 since −17 = 5(−4) + 3.|Prove squares are 0 or 1 modulo 4.|Even squares are 4k². Odd squares are 4k(k + 1) + 1. These cases cover all integers.
+Direct proof & contraposition|For a direct proof assume the hypothesis and unfold definitions. If the conclusion is easier to negate, prove ¬Q → ¬P instead. Disprove a universal claim with one input satisfying P and violating Q.|If n² is odd, n is odd. For the contrapositive take n = 2k, so n² = 2(2k²) is even.|Prove that an odd product of integers has two odd factors.|For a product ab, if either factor is even, say a = 2k, then ab = 2(kb). The other case is symmetric.|Disprove “if 6 divides ab then 6 divides a or b.”|Take a = 2 and b = 3. Neither is a multiple of 6.
+Contradiction & rationality|Assume the negation of the whole claim. Derive an impossibility and identify the assumption it contradicts. A rational number is a/b with integers a,b and b ≠ 0. Use lowest terms when a common factor matters.|If √2 = a/b in lowest terms then a² = 2b² forces a even. Substituting a = 2k gives b² = 2k², so b is also even, contradicting lowest terms.|Show there is no largest integer.|Assume m is largest. The integer m + 1 exceeds it, a contradiction.|Prove that adding a rational r to an irrational x gives an irrational.|If x + r were rational, subtracting r would make x rational because differences of fractions are fractions.
+Sequences & finite sums|Index from 1 here. Arithmetic terms are a₁ + (n−1)d and geometric terms are a₁rⁿ⁻¹. Pair opposite terms for an arithmetic sum n(a₁ + aₙ)/2. For a geometric sum subtract rS from S to get a₁(1−rⁿ), then divide by 1−r if r ≠ 1.|For 3, 6, 12, 24 the ratio is 2. The four-term sum is 3(1−16)/(1−2) = 45. With ratio 1 the sum would simply be 4a₁.|Find term 10 and the first ten terms’ sum for 5, 8, 11, …|5 + 9·3 = 32. The sum is 10(5 + 32)/2 = 185.|Evaluate Σ from i = 0 to 4 of 2ⁱ.|There are five terms. 1 + 2 + 4 + 8 + 16 = 31.
+Induction on sums|State P(n) with a starting index. Verify the base. Fix arbitrary k at or above the start, assume P(k), and derive P(k+1). In a sum, isolate the new term before substituting the hypothesis.|For 1 + … + n = n(n+1)/2 the base gives 1 = 1. Adding k+1 to k(k+1)/2 gives (k+1)(k+2)/2. Thus the formula holds for every positive n.|Prove the first n odd numbers sum to n².|Base 1 = 1². Add the next odd term 2k+1 to k² to obtain (k+1)².|Why is the base necessary?|The step alone propagates even a false starting claim. For example n = n+1 implies n+1 = n+2 by adding 1.
+Induction beyond sums|For divisibility, rewrite the next expression as a multiple of the old one plus a known multiple of the divisor. For inequalities check the sign before multiplying and justify each bound.|For n ≥ 1, 3 ∣ (4ⁿ−1). The base is 3. The next expression is 4(4ᵏ−1)+3, divisible by 3 by the hypothesis.|Show 2ⁿ ≥ n+1 for n ≥ 0.|Base 1 ≥ 1. Double the hypothesis to get 2ᵏ⁺¹ ≥ 2k+2 ≥ k+2 since k ≥ 0.|Prove 5 ∣ (6ⁿ−1) for positive n.|Base 6−1 = 5. Rewrite the next term as 6(6ᵏ−1)+5. Both summands are multiples of 5.
+Strong induction|Assume every case from the starting value through k. Use this when the next case depends on several smaller inputs or a factor of unknown size. Verify every referenced index lies in the proven range.|Every integer ≥ 2 is a product of primes. Start with 2. If k+1 is prime it stands alone. Otherwise split it into factors between 2 and k, apply the hypothesis to both and combine their prime products.|Prove every amount ≥ 6 can be made with 3 and 4.|Check 6 = 3+3, 7 = 3+4 and 8 = 4+4. For n ≥ 9, n−3 ≥ 6 is covered, so add one 3.|For F₀ = 0, F₁ = 1 and Fₙ = Fₙ₋₁ + Fₙ₋₂, prove Fₙ ≤ 2ⁿ.|Check 0 ≤ 1 and 1 ≤ 2. For n ≥ 2 the sum is at most 2ⁿ⁻¹ + 2ⁿ⁻² = 3·2ⁿ⁻² ≤ 2ⁿ.
+Membership & subsets|x ∈ A tests one object. B ⊆ A requires every member of B to lie in A. A proper subset also differs from A. The empty set is a subset of every set. The power set contains all subsets.|For A = {1,2}, the power set is {∅,{1},{2},{1,2}}. Each of n elements has two inclusion choices, giving 2ⁿ subsets.|How many proper subsets of a four-element set?|16 − 1 = 15. Exclude the entire set.|If A = {∅}, is ∅ both an element and a subset?|Yes. It is explicitly listed and has no element violating inclusion.
+Union, intersection & difference|Union uses inclusive or. Intersection requires both memberships. A ∖ B keeps members of A outside B. Complement depends on the universe U. For finite sets subtract the overlap once when counting a union.|For A = {1,2,3}, B = {3,4}, A ∪ B = {1,2,3,4}, A ∩ B = {3}, and A ∖ B = {1,2}.|If 18 read, 14 write and 5 do both, how many do either?|18 + 14 − 5 = 27. The overlap was counted twice.|For U = {1,2,3,4,5} and the example sets, find (A ∪ B)ᶜ.|Only 5 lies outside both sets, giving {5}.
+Set identities|To prove equality show both inclusions, or start with arbitrary x and use reversible membership equivalences. Translate ∩ into and, ∪ into or and complement into negation.|x ∈ (A ∩ B)ᶜ iff x fails at least one membership, iff x ∈ Aᶜ ∪ Bᶜ. Since x was arbitrary the sets agree.|Prove A ∖ (B ∪ C) = (A ∖ B) ∩ (A ∖ C).|Membership means in A and outside both B and C. This is equivalent to being in A outside B and in A outside C.|Does A ∪ B = A ∪ C force B = C?|No. Take A = B = {1} and C = ∅. Both unions equal {1}.
+Products & function rules|A × B contains ordered pairs (a,b). A function A → B is a subset of this product assigning exactly one output to each input. The range contains only attained outputs. The codomain is all of B.|For A = {1,2} and B = {x,y}, {(1,x),(2,x)} defines a function with range {x}. Repeating an output is allowed.|How many pairs are in A × B if the sizes are 3 and 5?|Each of three inputs pairs with five outputs, giving 15.|How many functions from a three-element set to a two-element set?|Each input independently chooses one of two outputs, giving 2³ = 8.
+One-to-one & onto|For injectivity assume f(a) = f(b) and derive a = b. For surjectivity choose any target y and produce an allowed input. A bijection passes both tests.|f(n) = 2n on ℤ is injective by cancellation. It misses 1 in ℤ, but becomes onto if the codomain is the even integers.|Is x ↦ x² from ℝ to ℝ injective or onto?|Neither. Inputs ±1 collide and −1 has no real preimage.|Show f(x) = 3x − 2 on ℝ is bijective.|Equal outputs give 3a = 3b and hence a = b. Every real y is hit by (y+2)/3.
+Composition & inverses|Compute (g ∘ f)(x) by applying f first. Check that f’s outputs are valid inputs for g. A two-sided inverse exists exactly for bijections. Solve y = f(x) for x and check both compositions.|For f(x) = x+1 and g(x) = x², g ∘ f gives (x+1)² while f ∘ g gives x²+1. At 2 these are 9 and 5.|Invert f(x) = 5x + 4 on ℝ.|Subtract 4 and divide by 5. Substituting (y−4)/5 into f returns y, and applying the inverse to f(x) returns x.|Why restrict squaring to nonnegative reals for the square root inverse?|√(x²) = ∣x∣. On the nonnegative domain this equals x, and every nonnegative target has a root.
+Images & preimages|The image f(S) collects outputs from S. The preimage f⁻¹(T) collects all inputs mapping into T, even if no inverse function exists. Preimages preserve unions and intersections because membership tests use the same input.|For f(x) = x² over ℝ, f({−2,2}) = {4}, while f⁻¹({4,9}) = {−3,−2,2,3}.|Find the preimage of [1,4] under squaring.|1 ≤ x² ≤ 4 means 1 ≤ ∣x∣ ≤ 2. Take [−2,−1] ∪ [1,2].|Can f(A ∩ B) differ from f(A) ∩ f(B)?|Yes. For squaring take A = {1}, B = {−1}. Their intersection is empty but both images contain 1.
+Forcing a collision|Place N objects in k categories, allowing empty ones with k positive. Some category receives at least ⌈N/k⌉ objects. Otherwise the total falls short. To force r in one category, the threshold is k(r−1)+1.|Among 37 people, some four share a birth month. With at most three per month there would be at most 36 people.|How many socks guarantee three of one color with five possible colors?|11. Two of each color can avoid a triple through 10 draws.|What is guaranteed for 50 files in 8 folders?|At least 7 in one folder since 8·6 = 48. Six folders of six and two of seven show this is sharp.
+Choosing the boxes|Choose categories so that sharing one proves the goal. Use remainders for divisibility, complementary pairs for fixed sums, and intervals for distance bounds. Count the boxes before applying the principle.|Among 8 integers two differ by a multiple of 7. Place them into residue classes 0 through 6. Equal remainders cancel on subtraction.|Prove six distinct numbers from 1 through 10 include a pair summing to 11.|Use five boxes {1,10}, {2,9}, {3,8}, {4,7}, {5,6}. Six choices fill both slots of some box.|Why must two of five points in [0,1] be at most 1/4 apart?|Split into four quarters, assigning boundary points to the right and 1 to the last. Two points share a quarter of length 1/4.
+`.trim().split('\n').map(row=>row.split('|'))
+
+const files=['Syllabus Review, Sections 2.1 and 2.2','Conditionals and Validity','Validity','Validity 2','Quantifiers','Quantifiers 2','Quantifiers 3','Quantifiers 4','Elementary Number Theory and Proofs','Elementary Number Theory and Proofs 2','Elementary Number Theory and Proofs 3','Elementary Number Theory and Proofs 4','Proofs and Sequences','Mathematical Induction','Mathematical Induction 2','Strong Mathematical Induction','Set Theory','Set Theory 2','Set Theory 3','Set Theory and Functions','Functions','Functions 2','Functions 3','The Pigeonhole Principle','The Pigeonhole Principle 2']
+const $=s=>document.querySelector(s)
+const pdf=(name,label=name)=>`<a target="_blank" rel="noopener" href="https://github.com/chuanyangjin/NYU-Course-Notes-and-Resources/blob/main/MATH-UA%20120%20Discrete%20Mathematics/${encodeURIComponent(name)}.pdf">${label} ↗</a>`
+$('#exams').innerHTML=['Sample Final','Final Solution','Midterm 1 Solution','Midterm 2 Solution'].map(x=>pdf(x)).join('')
+$('#extra').innerHTML=Array.from({length:11},(_,i)=>pdf('Homework '+(i+1)+' Solution','HW '+(i+1))).join('')+['Table 2-3-1','Theorem 2-1-1','Theorem 6-2-2'].map(x=>pdf(x)).join('')
+const reviewed=new Set(JSON.parse(localStorage.dmReviewed||'[]'))
+function progress(){
+ $('progress').value=reviewed.size
+ $('#score').textContent=reviewed.size+' / 25 reviewed'
+ localStorage.dmReviewed=JSON.stringify([...reviewed])
+}
+function lesson(n){
+ const [title,notes,example,q,a,q2,a2]=lessons[n-1]
+ return `<details open><summary>Lecture ${n} · ${title}</summary>
+ <p>${notes}</p><aside><b>Worked example</b><br>${example}</aside>
+ ${[[q,a],[q2,a2]].map(([prompt,answer],i)=>`<p><b>${i+1}.</b> ${prompt}</p><details><summary>Show solution ${i+1}</summary>${answer}</details>`).join('')}
+ <footer>${pdf(n+'. '+files[n-1],'Notes PDF · '+n)}<label><input type="checkbox" data-id="${n}" ${reviewed.has(n)?'checked':''}> Reviewed</label></footer></details>`
+}
+$('article').onchange=e=>{
+ const n=Number(e.target.dataset.id)
+ if(e.target.checked) reviewed.add(n)
+ else reviewed.delete(n)
+ progress()
+}
+function showUnit(i,move=true){
+ const [start,title,id]=units[i]
+ const end=(units[i+1]?.[0]||26)-1
+ $('#menu').innerHTML=units.map(([,name],j)=>`<button ${i===j?'aria-current="step"':''} onclick="showUnit(${j})">${j+1}. ${name}</button>`).join('')+
+ '<select aria-label="Choose unit" onchange="showUnit(+this.value)">'+units.map(([,name],j)=>`<option value="${j}" ${i===j?'selected':''}>${j+1}. ${name}</option>`).join('')+'</select>'
+ $('article').innerHTML=`<small>UNIT ${i+1} OF 11</small><h2 tabindex="-1">${title}</h2>
+ <div class="links"><button id="play">▶ Watch lesson</button><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${id}">YouTube ↗</a></div>
+ ${Array.from({length:end-start+1},(_,j)=>lesson(start+j)).join('')}
+ <footer>${i?'<button onclick="showUnit('+(i-1)+')">← Previous</button>':''}
+ ${i<10?'<button class="next" onclick="showUnit('+(i+1)+')">Next unit →</button>':'<a href="#exams">Exam review ↓</a>'}</footer>`
+ $('#play').onclick=()=>$('#play').outerHTML=`<iframe title="${title}" allowfullscreen src="https://www.youtube-nocookie.com/embed/${id}"></iframe>`
+ localStorage.dmUnit=i
+ if(move){$('main').scrollIntoView();$('article h2').focus({preventScroll:true})}
+}
+progress()
+showUnit(Number(localStorage.dmUnit)||0,false)
+</script>
+</body></html>

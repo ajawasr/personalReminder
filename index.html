@@ -204,6 +204,8 @@ function toggle(id){let e=db.events.find(e=>e.id==id);e.done=!e.done;save()}
 function move(n){day=add(day,n);render()}
 
 let loadDate=today()
+const isDiscrete=c=>/discrete|math[ -]*ua[ -]*120/i.test(c.name)
+const studyLink='<p style="margin:16px 0"><a style="color:var(--accent);font-weight:600" href="discrete.html">Discrete Math study guide →</a><br><small>25 lectures · 11 videos · 50 practice questions</small></p>'
 function courseDock(list){
  const links=db.courses.map((c,i)=>{
  const n=list.filter(e=>e.kind==='Assignment'&&!e.done&&String(e.c)===String(c.id)).length
@@ -240,7 +242,7 @@ $('#page').innerHTML=`<header><h1>${tab}</h1><div><button class=outline onclick=
 (tab==='Overview'?`<div class=hero><b>${fmt(today(),{weekday:'long',month:'long',day:'numeric'})}</b><h2>Good ${new Date().getHours()<12?'morning':new Date().getHours()<18?'afternoon':'evening'}!</h2><p>You have ${list.filter(e=>e.d===today()&&e.kind==='Class').length} classes and ${tasks.filter(e=>e.d===today()).length} task${tasks.filter(e=>e.d===today()).length===1?'':'s'} due today.</p></div>${courseDock(list)}${skyWidget()}<section id="workload" class="loadbox" aria-label="Assignment calendar">${loadView()}</section>${widgets(list)}<div class=grid>${schedule}<section><div class=flex><h2>Deadlines</h2><button class=link onclick="go('Reminders')">View all →</button></div>${rows(tasks.slice(0,5),true)}</section></div>`:
 tab==='Grades'?gradePage():tab==='Schedule'?`<label>Jump to date<input type=date value="${day}" onchange="if(this.value){day=this.value;render()}"></label>${schedule}<section><h2>From ${fmt(day,{month:'short',day:'numeric'})} onward</h2>${rows(list.filter(e=>e.d>=day),true)}</section>`:
 tab==='Reminders'?`<p class=muted>Browser alerts run while Daybook is open. For iPhone reminders, export your calendar and open the .ics attachment in Apple Mail. Verify alerts in Calendar. This is a one-time import excluding samples and completed events.</p><button class=outline onclick="alerts()">Enable browser alerts</button> <button class=primary onclick="calendar()">Export to Apple Calendar (.ics)</button><p style="height:18px"></p><section><h2>Overdue</h2>${rows(tasks.filter(past),true)}<h2>Upcoming</h2>${rows(tasks.filter(e=>!past(e)),true)}<h2>Completed</h2>${rows(list.filter(e=>e.done),true)}</section>`:
-`<p class=muted><button onclick="go('Courses')">All courses</button> · <button onclick="importer()">Add course</button></p>${db.courses.filter(c=>filter===null||c.id==filter).map(c=>`<section><div class=flex><h2>${dot(c)} ${esc(c.name)}</h2><button onclick="importer('${c.id}')">Edit / import</button></div>${gradeBar(c)}${rows(list.filter(e=>String(e.c)==c.id),true)}</section>`).join('')}`)+
+`<p class=muted><button onclick="go('Courses')">All courses</button> · <button onclick="importer()">Add course</button></p>${filter===null&&!db.courses.some(isDiscrete)?"<section><h2>Discrete Math</h2>"+studyLink+"</section>":""}${db.courses.filter(c=>filter===null||c.id==filter).map(c=>`<section><div class=flex><h2>${dot(c)} ${esc(c.name)}</h2><button onclick="importer('${c.id}')">Edit / import</button></div>${isDiscrete(c)?studyLink:""}${gradeBar(c)}${rows(list.filter(e=>String(e.c)==c.id),true)}</section>`).join('')}`)+
 (db.courses.some(c=>c.demo)?'<small>Sample courses are shown. <button class=link onclick="clearDemo()">Remove sample data</button></small>':'')
 setupGrades();liveTime();drawGif();updateClock();tick()}
 function clearDemo(){if(confirm('Remove sample courses and their events?')){db.events=db.events.filter(e=>!e.demo);db.courses=db.courses.filter(c=>!c.demo);filter=null;save()}}
@@ -681,6 +683,7 @@ async function forecast(){
 setInterval(liveTime,1000)
 
 
+if(location.hash==="#courses") tab="Courses"
 render();forecast();setInterval(tick,15000);setInterval(forecast,1800000)
 </script>
 <footer style="text-align:center;padding:16px"><small>Saved in this browser · Local time · Weather by <a href="https://open-meteo.com/">Open-Meteo</a></small></footer></html>
