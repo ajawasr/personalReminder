@@ -56,12 +56,33 @@ aside b{color:var(--accent)}
 .exercise details div{padding-top:8px;border-top:1px solid var(--line)}
 @media(min-width:761px){nav{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}}
 @media(max-width:760px){.lecture{font-size:17px}.rule,.exercise,aside,.video{padding:14px}.lecture>summary small{width:fit-content}.lecture>summary{display:block}.lecture>summary small{display:block;margin-bottom:10px}.lecture>summary::after{padding-left:8px}}
+#overview{width:100%;display:block;font-weight:700;border:1px solid var(--line);margin:10px 0}
+#search{display:block;width:100%;font:inherit;padding:13px 16px;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:12px;margin:16px 0}
+#search::placeholder{color:inherit;opacity:.7}
+#tools button{font-size:14px;padding:7px 12px}
+#tools [aria-pressed=true]{background:var(--math);color:var(--paper)}
+#results{margin:16px 0;color:var(--math);font-weight:600}
+.digest{border-top:1px solid var(--line);padding:20px 0;overflow-wrap:anywhere}
+.digest h3{margin:5px 0;font:normal 26px/1.3 STIX,Georgia,serif}
+.digest p{margin:8px 0}
+.digest .rule{padding:10px 16px;margin:12px 0}
+.digest .rule div{font-size:23px}
+.digest .links{font-size:14px;gap:16px}
+.digest .lecture{margin-top:10px;padding-top:0;border:0}
+.digest .lecture>summary{font:600 16px system-ui;color:var(--accent)}
+.digest .lecture>summary::after{margin-left:6px}
+[hidden]{display:none!important}
+@media print{
+ body,body.dark{color:black;background:white;--math:black;--accent:black;--paper:white;--line:#aaa;--wash:white;padding:0}
+ main{display:block}header,nav,section,#tools,#search,#results,.digest .links,.digest .lecture:not([open]),.video,footer{display:none}
+ article{border:0;padding:0}.digest{break-inside:avoid;padding:8px 0}.digest:has(.lecture[open]){break-inside:auto}.digest .rule{padding:0;margin:4px 0}
+}
 </style>
 <body>
 <header><b>☽　Daybook</b><a href="index.html#courses">← Courses</a></header>
 <section><small>MATH-UA 120　 /　 STUDY GUIDE</small><h1>Discrete Mathematics</h1>
 <div>25 lectures　 ·　 11 video lessons　 ·　 50 practice questions</div></section>
-<main><nav aria-label="Study units"><p id="score" aria-live="polite"></p><progress max="25" value="0" aria-label="Lectures reviewed"></progress><div id="menu"></div></nav>
+<main><nav aria-label="Study units"><p id="score" aria-live="polite"></p><progress max="25" value="0" aria-label="Lectures reviewed"></progress><button id="overview" onclick="overview()">All lectures & formulas</button><div id="menu"></div></nav>
 <article></article></main>
 <section><small>EXAM REVIEW</small><h2>Test yourself</h2>Try the sample final without notes. For each missed problem, identify the definition or proof step you needed and redo it before checking the solution.
 <div id="exams" class="links"></div><details><summary>Homework solutions & reference sheets</summary><div class="links" id="extra"></div></details>
@@ -147,11 +168,11 @@ function progress(){
  $('#score').textContent=reviewed.size+' / 25 reviewed'
  localStorage.dmReviewed=JSON.stringify([...reviewed])
 }
-function lesson(n){
+function lesson(n,compact=false){
  const [title,notes,example,q,a,q2,a2]=lessons[n-1]
- const [label,formula]=rules[n-1].split('|')
- return `<details open class="lecture"><summary><small>LECTURE ${String(n).padStart(2,'0')}</small> ${title}</summary>
- <div class="rule"><b>${label}</b><div>${formula}</div></div>
+
+ return `<details ${compact?"":"open"} class="lecture"><summary>${compact?'Notes, example & practice':'<small>LECTURE '+String(n).padStart(2,'0')+'</small> '+title}</summary>
+ ${compact?'':ruleCard(n)}
  <p>${notes}</p><aside><b>Worked example</b><br>${example}</aside>
  ${[[q,a],[q2,a2]].map(([prompt,answer],i)=>`<div class="exercise"><p><b>${i+1}</b> ${prompt}</p><details><summary>Show solution ${i+1}</summary><div>${answer}</div></details></div>`).join('')}
  <footer>${pdf(n+'. '+files[n-1],'Notes PDF · '+n)}<label><input type="checkbox" data-id="${n}" ${reviewed.has(n)?'checked':''}> Reviewed</label></footer></details>`
@@ -161,8 +182,10 @@ $('article').onchange=e=>{
  if(e.target.checked) reviewed.add(n)
  else reviewed.delete(n)
  progress()
+ if($('#results')) filterGuide()
 }
 function showUnit(i,move=true){
+ $('#overview').removeAttribute('aria-current')
  const [start,title,id,video,bridge]=units[i]
  const end=(units[i+1]?.[0]||26)-1
  $('#menu').innerHTML=units.map(([,name],j)=>`<button ${i===j?'aria-current="step"':''} onclick="showUnit(${j})">${j+1}. ${name}</button>`).join('')+
@@ -179,6 +202,74 @@ function showUnit(i,move=true){
  if(move){$('main').scrollIntoView();$('article h2').focus({preventScroll:true})}
 }
 progress()
-showUnit(Number(localStorage.dmUnit)||0,false)
+const takeaways=[
+'Build one row per truth assignment. Compare the final columns to test equivalence.',
+'An implication fails in exactly one case. The premise is true and the conclusion is false.',
+'Try to make the conclusion false while keeping every premise true. One such row disproves validity.',
+'Start with a known fact and follow each implication. Work backward from a negated conclusion using modus tollens.',
+'Choose the domain first. One witness proves existence and one counterexample defeats a universal claim.',
+'Use an implication for “every” and a conjunction for “some” so the witness belongs to the right group.',
+'Move the negation inward, swap each quantifier and negate the final predicate.',
+'Read left to right. A witness chosen after x may depend on x. A witness chosen first must work for every x.',
+'Replace a divisibility claim with an integer multiple. For parity, write an even number as 2k and an odd one as 2k + 1.',
+'Equal remainders mean the difference is divisible by the modulus. Repeated division finds the greatest common divisor.',
+'Try a direct proof first. If the conclusion is easier to negate, prove the contrapositive.',
+'Assume the claim is false and name the exact fact that assumption violates.',
+'Check consecutive differences for arithmetic sequences and ratios for geometric ones. Count terms before summing.',
+'Verify the starting case. For the next sum, separate the new term and substitute the induction hypothesis.',
+'Rewrite the next expression to expose the part you already know how to bound or divide.',
+'Use strong induction when a step needs several earlier cases or a smaller index you cannot predict.',
+'Membership tests one object. Inclusion tests every element. Each element can be in or out of a subset.',
+'Count a union by adding both sizes and subtracting the overlap once.',
+'Translate set operations into logical statements about one arbitrary element and prove both directions.',
+'Each input must have exactly one output. Different inputs may share an output.',
+'To test one-to-one, look for collisions. To test onto, check whether every target can be reached.',
+'Apply the inside function first. To verify an inverse, check both orders of composition.',
+'An image follows inputs forward. A preimage gathers every input that reaches the chosen targets.',
+'Find how many objects fit while avoiding the required group size, then add one.',
+'Choose boxes so that two objects sharing a box immediately prove the claim.'
+]
+function ruleCard(n){
+ const [label,formula]=rules[n-1].split('|')
+ return `<div class="rule"><b>${label}</b><div>${formula}</div></div>`
+}
+const unitFor=n=>units.filter(([first])=>first<=n).length-1
+const normalize=text=>text.toLowerCase().replace(/[-–]/g,' ').replace(/<\/?sup>/g,'')
+const indexText=lessons.map((row,j)=>normalize([j+1,units[unitFor(j+1)][1],takeaways[j],rules[j],...row].join(' ')))
+let mode='Summary',query=''
+function filterGuide(){
+ const words=normalize(query).trim().split(/\s+/)
+ let count=0
+ document.querySelectorAll('.digest').forEach((card,j)=>{
+  card.hidden=(mode==='Unreviewed'&&reviewed.has(j+1))||!words.every(w=>indexText[j].includes(w))
+  if(!card.hidden)count++
+  card.querySelector('.takeaway').hidden=mode==='Formulas'
+  card.querySelector('.lecture').hidden=mode==='Formulas'
+  card.querySelector('.status').textContent=reviewed.has(j+1)?' · Reviewed':''
+ })
+ $('#results').textContent=count?count+' of 25 lectures':'No matches. Try a shorter search or choose Summary.'
+}
+function overview(move=true){
+ $('#overview').setAttribute('aria-current','page')
+ $('#menu').innerHTML=units.map(([,name],i)=>`<button onclick="showUnit(${i})">${i+1}. ${name}</button>`).join('')+
+ '<select aria-label="Open a unit" onchange="showUnit(+this.value)"><option disabled selected>Open a unit…</option>'+units.map(([,name],i)=>`<option value="${i}">${i+1}. ${name}</option>`).join('')+'</select>'
+ $('article').innerHTML=`<small>COURSE OVERVIEW</small><h2 tabindex="-1">All lectures & formulas</h2>
+ <input id="search" type="search" aria-label="Search all lectures" placeholder="Search topics, formulas or questions">
+ <div id="tools" class="links">${['Summary','Formulas','Unreviewed'].map(m=>`<button aria-pressed="${mode===m}" onclick="mode='${m}';overview(false)">${m}</button>`).join('')}
+ <button onclick="window.print()">Print / PDF</button><a href="#exams">Exams ↘</a></div>
+ <div id="results" role="status"></div>
+ ${lessons.map(([title],j)=>{
+ const n=j+1,i=unitFor(n)
+ return `<div class="digest"><small>${String(n).padStart(2,'0')} · ${units[i][1]}<span class="status"></span></small>
+ <h3>${title}</h3><p class="takeaway">${takeaways[j]}</p>${ruleCard(n)}
+ <div class="links"><button onclick="showUnit(${i})">Open unit →</button>${pdf(n+'. '+files[j],'Notes PDF')}<a href="https://www.youtube.com/watch?v=${units[i][2]}" target="_blank" rel="noopener">${units[i][4]?'Background video':'Video'} ↗</a></div>
+ ${lesson(n,true)}</div>`
+ }).join('')}`
+ $('#search').value=query
+ $('#search').oninput=e=>{query=e.target.value;filterGuide()}
+ filterGuide()
+ if(move){$('main').scrollIntoView();$('article h2').focus({preventScroll:true})}
+}
+overview(false)
 </script>
 </body></html>
